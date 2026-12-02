@@ -1,6 +1,6 @@
 # Analiza wyników Widzewa Łódź (16 kolejek, stan na 2026-12-02)
 
-Bilans: 3 W, 8 D, 5 L, 17 punktów, bramki 23:22. Dane: FBref (statystyki meczowe, bez minut goli) oraz xG i xGA wpisane ręcznie z zewnętrznego serwisu (`data_clean/widzew_xg.csv`).
+Bilans: 3 W, 8 D, 5 L, 17 punktów, bramki 23:22. Dane: FBref (statystyki meczowe, bez minut goli) oraz xG i xGA wpisane ręcznie z zewnętrznego serwisu (`data_manual/widzew_xg.csv`).
 
 ## Co jest nie tak
 1. **Remisy i mecze o jedną bramkę.** 8 remisów, 12 z 16 meczów rozstrzygniętych różnicą najwyżej 1 gola. Z bilansu bramek (model Poissona) wynika ok. 23 punkty zamiast 17, a z xG ok. 21 (patrz niżej). Po 8 punktów w pierwszych i 9 w ostatnich 8 meczach, więc w samych punktach nie ma wyraźnego trendu.

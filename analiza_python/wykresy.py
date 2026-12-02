@@ -13,6 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DANE = ROOT / "data_clean"
+RECZNE = ROOT / "data_manual"
 WYKRESY = ROOT / "wykresy"
 WYKRESY.mkdir(exist_ok=True)
 
@@ -104,7 +105,9 @@ zapisz("05_strzaly_zawodnikow.png")
 
 # 6. Kartki
 faule = pd.read_csv(DANE / "widzew_zawodnicy_faule.csv")
-zolte_druzyna = int(faule.loc[faule["Player"] == "Squad Total", "Performance_CrdY"].iloc[0])
+sumy = pd.read_csv(DANE / "widzew_sumy_druzynowe.csv")
+zolte_druzyna = int(sumy.loc[(sumy["tabela"] == "widzew_zawodnicy_faule") & (sumy["podmiot"] == "Widzew")
+                              & (sumy["metryka"] == "Performance_CrdY"), "wartosc"].iloc[0])
 kart_wszyscy = tylko_zawodnicy(faule)
 kart = kart_wszyscy[kart_wszyscy["Performance_CrdY"] > 0].sort_values("Performance_CrdY").tail(12)
 fig, ax = plt.subplots(figsize=(8, 5))
@@ -116,7 +119,7 @@ zapisz("06_kartki.png")
 
 
 # 7. Bramki a xG
-xg = pd.read_csv(DANE / "widzew_xg.csv")
+xg = pd.read_csv(RECZNE / "widzew_xg.csv")
 mecze_xg = mecze.merge(xg[["Date", "xG", "xGA"]], on="Date")
 fig, ax = plt.subplots(figsize=(9, 4.5))
 ax.bar(mecze_xg["Kolejka"] - szer / 2, mecze_xg["GF"], szer, label="Bramki", color="#1565c0")

@@ -27,13 +27,14 @@ RTS/
 ├── analiza_python/
 │   └── wykresy.py           # generuje wykresy z data_clean/
 ├── wykresy/                 # wygenerowane wykresy PNG
-├── data_raw/                # surowe dane ze scrapera
-├── data_clean/              # dane po czyszczeniu (CSV)
+├── data_raw/                # surowe tabele zapisane przez scraper (bez zmian)
+├── data_clean/              # dane po czyszczeniu (CSV) oraz sumy drużynowe
+├── data_manual/             # dane wprowadzone ręcznie (xG i xGA)
 ├── scripts_python/
-│   ├── scraper_mecze.py       # statystyki zawodników
-│   ├── scraper_terminarz.py   # terminarz i wyniki meczów
-│   ├── scraper_dodatkowe.py   # strzały, bramkarze, czas gry, faule, logi meczowe
-│   └── cleaner_mecze.py       # czyszczenie surowych danych
+│   ├── config.py              # ścieżki warstw danych i definicje tabel FBref
+│   ├── fbref_client.py        # sesja Chrome z przerwami między żądaniami
+│   ├── scrape_fbref.py        # pobranie wszystkich tabel w jednej sesji do data_raw/
+│   └── clean_data.py          # czyszczenie data_raw/ -> data_clean/
 └── requirements.txt
 ```
 
@@ -60,28 +61,28 @@ Wykresy zapisują się w folderze `wykresy/`.
 
 ### Odświeżenie danych
 
-Skrypty używają ścieżek względnych, więc uruchamiaj je z folderu `scripts_python`:
+Skrypty korzystają ze ścieżek wyliczanych od katalogu głównego projektu, więc można je uruchamiać z dowolnego miejsca:
 
 ```bash
-cd scripts_python
-python scraper_mecze.py        # surowe dane do data_raw/
-python cleaner_mecze.py        # czyszczenie do data_clean/
-python scraper_terminarz.py    # terminarz do data_clean/
-python scraper_dodatkowe.py    # pozostałe tabele do data_clean/
+python scripts_python/scrape_fbref.py   # wszystkie tabele w jednej sesji Chrome do data_raw/
+python scripts_python/clean_data.py     # czyszczenie data_raw/ -> data_clean/
 ```
 
-Scrapery otwierają okno Chrome. FBref chroni się Cloudflare, więc trzeba rozwiązać
-zabezpieczenie w przeglądarce, poczekać na załadowanie strony i nacisnąć Enter w konsoli.
+Scraper otwiera okno Chrome. FBref chroni się Cloudflare, więc zabezpieczenie trzeba rozwiązać raz,
+na początku sesji, i nacisnąć Enter w konsoli. Między stronami scraper zachowuje przerwy ograniczające
+liczbę zapytań. Dla tabel bez pliku w `data_raw/` czyszczenie jest pomijane.
 
 ## Dane i ograniczenia
 
 - Źródło statystyk: FBref. Dla Ekstraklasy FBref nie udostępnia xG ani minut goli.
-- xG i xGA Widzewa (`data_clean/widzew_xg.csv`) są wpisane ręcznie z zewnętrznego serwisu statystycznego. To model
+- xG i xGA Widzewa (`data_manual/widzew_xg.csv`) są wpisane ręcznie z zewnętrznego serwisu statystycznego. To model
   jednego dostawcy, więc wartości mogą się różnić od innych źródeł. Scrapery nie pobierają xG, bo regulaminy
   serwisów z xG zabraniają automatycznego pobierania danych.
 - 16 meczów to mała próba, więc wnioski są sygnałami, a nie dowodami.
-- W tabelach zawodników FBref występują wiersze zbiorcze (`Squad Total`, `Opponent Total`), które trzeba
-  pomijać przy analizie na poziomie zawodników.
+- W tabelach zawodników FBref występują wiersze zbiorcze (`Squad Total`, `Opponent Total`). Czyszczenie wydziela je
+  do pliku `data_clean/widzew_sumy_druzynowe.csv`, więc tabele zawodników zawierają wyłącznie zawodników.
+- Braki w danych są uzupełniane świadomie: liczniki zerem, wskaźniki (na 90 minut, procenty) pozostają puste,
+  a pola tekstowe dostają pusty ciąg.
 
 ## Technologie
 

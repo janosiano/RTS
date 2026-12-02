@@ -1,28 +1,26 @@
 Player,Nation,Pos,Age,90s,Performance_CrdY,Performance_CrdR,Performance_2CrdY,Performance_Fls,Performance_Fld,Performance_Off,Performance_Crs,Performance_Int,Performance_TklW,Performance_PKwon,Performance_PKcon,Performance_OG,Matches
-Bartłomiej Drągowski,pl POL,GK,29-104,16.0,0,0,0,0,1,0,0,0,0,,,0,Matches
-Steve Kapuadi,cd COD,DF,28-215,14.7,3,0,0,18,3,2,1,11,8,,,1,Matches
-Karol Świderski,pl POL,FW,29-312,12.9,3,0,0,8,29,2,9,6,4,,,0,Matches
-Fran Álvarez,es ESP,MF,28-314,12.5,3,0,0,10,20,0,43,9,6,,,0,Matches
-Przemysław Wiśniewski,pl POL,DF,28-127,12.1,1,1,0,13,1,0,4,21,7,,,0,Matches
-Mariusz Fornalczyk,pl POL,MF,23-320,8.5,4,0,0,7,15,0,23,2,3,,,0,Matches
-Emil Kornvig,dk DEN,MF,26-217,10.6,1,0,0,14,35,0,20,6,16,,,0,Matches
-Juljan Shehu,al ALB,MF,28-086,10.0,3,0,0,10,32,0,13,16,6,,,0,Matches
-Mario García,es ESP,DF,23-060,9.7,1,0,0,12,9,0,98,10,8,,,0,Matches
-Marcel Krajewski,pl POL,DF,22-041,9.2,3,0,0,18,9,0,23,8,13,,,0,Matches
-Giannis Papanikolaou,gr GRE,MF,28-013,7.2,3,0,0,17,12,0,0,8,20,,,1,Matches
-Stipe Biuk,hr CRO,"MF,FW",23-340,8.0,0,0,0,9,9,4,29,3,9,,,0,Matches
-Sebastian Bergier,pl POL,FW,26-346,7.6,2,0,0,20,11,4,2,2,3,,,1,Matches
-Jusuf Gazibegović,ba BIH,DF,26-265,6.4,1,1,0,14,3,0,40,3,11,,,0,Matches
-Ricardo Visus,es ESP,DF,25-221,5.4,1,0,0,5,8,0,0,16,5,,,0,Matches
-Darian Males,ch SUI,"MF,FW",25-212,3.8,0,0,0,4,4,3,22,1,1,,,0,Matches
-Lindon Selahi,al ALB,MF,27-278,5.4,2,0,0,7,2,0,1,17,14,,,0,Matches
-Christopher Cheng,no NOR,DF,25-035,4.1,2,0,0,5,4,0,6,2,7,,,0,Matches
-Baena,es ESP,MF,26-049,3.5,1,0,0,4,7,0,7,2,0,,,0,Matches
-Daniel Bandeira,pt POR,MF,26-234,2.4,0,0,0,4,3,0,6,3,4,,,0,Matches
-Mateusz Żyro,pl POL,DF,28-034,2.5,1,0,0,5,4,0,3,2,3,,,0,Matches
-Ioan Vermeșan,ro ROU,FW,20-044,1.6,1,0,0,4,5,1,1,0,3,,,0,Matches
-Paulinho Bóia,br BRA,"FW,MF",28-158,0.5,2,0,0,3,3,1,1,0,2,,,0,Matches
-Antoni Klukowski,ca CAN,FW,19-243,0.3,1,0,0,2,0,0,2,0,1,,,0,Matches
-Samuel Akere,ng NGA,MF,22-288,0.2,0,0,0,1,1,0,1,0,0,,,0,Matches
-Squad Total,,,26.9,16.0,40,2,0,214,230,17,355,148,154,,,3,
-Opponent Total,,,27.2,16.0,28,0,0,234,206,38,306,123,149,,,2,
+Bartłomiej Drągowski,pl POL,GK,29-104,16.0,0,0,0,0,1,0,0,0,0,0,0,0,Matches
+Steve Kapuadi,cd COD,DF,28-215,14.7,3,0,0,18,3,2,1,11,8,0,0,1,Matches
+Karol Świderski,pl POL,FW,29-312,12.9,3,0,0,8,29,2,9,6,4,0,0,0,Matches
+Fran Álvarez,es ESP,MF,28-314,12.5,3,0,0,10,20,0,43,9,6,0,0,0,Matches
+Przemysław Wiśniewski,pl POL,DF,28-127,12.1,1,1,0,13,1,0,4,21,7,0,0,0,Matches
+Mariusz Fornalczyk,pl POL,MF,23-320,8.5,4,0,0,7,15,0,23,2,3,0,0,0,Matches
+Emil Kornvig,dk DEN,MF,26-217,10.6,1,0,0,14,35,0,20,6,16,0,0,0,Matches
+Juljan Shehu,al ALB,MF,28-086,10.0,3,0,0,10,32,0,13,16,6,0,0,0,Matches
+Mario García,es ESP,DF,23-060,9.7,1,0,0,12,9,0,98,10,8,0,0,0,Matches
+Marcel Krajewski,pl POL,DF,22-041,9.2,3,0,0,18,9,0,23,8,13,0,0,0,Matches
+Giannis Papanikolaou,gr GRE,MF,28-013,7.2,3,0,0,17,12,0,0,8,20,0,0,1,Matches
+Stipe Biuk,hr CRO,"MF,FW",23-340,8.0,0,0,0,9,9,4,29,3,9,0,0,0,Matches
+Sebastian Bergier,pl POL,FW,26-346,7.6,2,0,0,20,11,4,2,2,3,0,0,1,Matches
+Jusuf Gazibegović,ba BIH,DF,26-265,6.4,1,1,0,14,3,0,40,3,11,0,0,0,Matches
+Ricardo Visus,es ESP,DF,25-221,5.4,1,0,0,5,8,0,0,16,5,0,0,0,Matches
+Darian Males,ch SUI,"MF,FW",25-212,3.8,0,0,0,4,4,3,22,1,1,0,0,0,Matches
+Lindon Selahi,al ALB,MF,27-278,5.4,2,0,0,7,2,0,1,17,14,0,0,0,Matches
+Christopher Cheng,no NOR,DF,25-035,4.1,2,0,0,5,4,0,6,2,7,0,0,0,Matches
+Baena,es ESP,MF,26-049,3.5,1,0,0,4,7,0,7,2,0,0,0,0,Matches
+Daniel Bandeira,pt POR,MF,26-234,2.4,0,0,0,4,3,0,6,3,4,0,0,0,Matches
+Mateusz Żyro,pl POL,DF,28-034,2.5,1,0,0,5,4,0,3,2,3,0,0,0,Matches
+Ioan Vermeșan,ro ROU,FW,20-044,1.6,1,0,0,4,5,1,1,0,3,0,0,0,Matches
+Paulinho Bóia,br BRA,"FW,MF",28-158,0.5,2,0,0,3,3,1,1,0,2,0,0,0,Matches
+Antoni Klukowski,ca CAN,FW,19-243,0.3,1,0,0,2,0,0,2,0,1,0,0,0,Matches
+Samuel Akere,ng NGA,MF,22-288,0.2,0,0,0,1,1,0,1,0,0,0,0,0,Matches
