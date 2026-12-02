@@ -490,8 +490,80 @@
       }
     },
     "sila_rywala": {
-      "dostepna": false,
-      "uwaga": "Brak tabeli ligowej (data_clean/ekstraklasa_tabela.csv): kontrola siły rywala niedostępna, porównanie uwzględnia wyłącznie dom/wyjazd i formację rywala."
+      "dostepna": true,
+      "miara": "punkty na mecz rywala w lidze, bez meczu z Widzewem",
+      "n_meczow": 16,
+      "srednia_ppm_rywala": {
+        "4-1-4-1": 1.498413,
+        "pozostale": 1.358503
+      },
+      "mann_whitney_ppm_p": 0.831974,
+      "korelacja_ppm_xgd": {
+        "spearman_rho": 0.073692,
+        "spearman_p": 0.786217
+      },
+      "regresja": {
+        "zmienna_zalezna": "bilans xG w meczu",
+        "proste": {
+          "n": 16,
+          "df": 14,
+          "r2": 0.334535,
+          "formacja": {
+            "b": -1.296825,
+            "se": 0.488831,
+            "p": 0.018921,
+            "ci_dol": -2.345265,
+            "ci_gora": -0.248386
+          }
+        },
+        "z_sila": {
+          "n": 16,
+          "df": 13,
+          "r2": 0.371212,
+          "formacja": {
+            "b": -1.356028,
+            "se": 0.497772,
+            "p": 0.017373,
+            "ci_dol": -2.431399,
+            "ci_gora": -0.280658
+          },
+          "ppm_rywala": {
+            "b": 0.423153,
+            "se": 0.485937,
+            "p": 0.39966,
+            "ci_dol": -0.626651,
+            "ci_gora": 1.472956
+          }
+        },
+        "pelne": {
+          "n": 16,
+          "df": 12,
+          "r2": 0.376719,
+          "formacja": {
+            "b": -1.348924,
+            "se": 0.516284,
+            "p": 0.022686,
+            "ci_dol": -2.473812,
+            "ci_gora": -0.224037
+          },
+          "ppm_rywala": {
+            "b": 0.391602,
+            "se": 0.512797,
+            "p": 0.459822,
+            "ci_dol": -0.725686,
+            "ci_gora": 1.508891
+          },
+          "dom": {
+            "b": 0.169462,
+            "se": 0.520428,
+            "p": 0.75032,
+            "ci_dol": -0.964454,
+            "ci_gora": 1.303378
+          }
+        }
+      },
+      "uwaga": "n jest małe, a dopasowanie obejmuje kilka zmiennych naraz; wynik jest opisowy, nie potwierdzający.",
+      "rywale_bez_dopasowania": []
     }
   },
   "druzyna": {

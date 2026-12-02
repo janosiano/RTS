@@ -64,16 +64,24 @@ def wczytaj_mecze():
 
 
 def wczytaj_sile_rywali(sciezka=PLIK_TABELI_LIGOWEJ):
-    """Punkty na mecz rywali z tabeli ligowej jako przybliżenie siły; None, gdy brak pliku.
-
-    Uwaga: punkty rywala zawierają mecz z Widzewem, więc miara jest lekko obciążona.
-    """
+    """Tabela ligowa (Opponent, MP, Pts) do oceny siły rywali; None, gdy brak pliku."""
     sciezka = Path(sciezka)
     if not sciezka.exists():
         return None
-    tabela = pd.read_csv(sciezka)
-    tabela["ppm_rywala"] = tabela["Pts"] / tabela["MP"]
-    return tabela[["Opponent", "ppm_rywala"]]
+    return pd.read_csv(sciezka)[["Opponent", "MP", "Pts"]]
+
+
+def dolacz_sile_rywala(m, tabela_ligowa):
+    """Dodaje do meczów ppm_rywala: punkty na mecz rywala w lidze bez bezpośredniego meczu z Widzewem.
+
+    Punkty rywala w tabeli zawierają mecz z Widzewem (wynik Widzewa W/D/L oznacza dla rywala 0/1/3 pkt),
+    więc odejmujemy go, żeby miara siły nie zależała od analizowanego meczu. Zakładany jest jeden
+    mecz ligowy z każdym rywalem (zgodnie z terminarzem do tej pory).
+    """
+    z = m.merge(tabela_ligowa, on="Opponent", how="left")
+    punkty_rywala_w_meczu = z["Result"].map({"W": 0, "D": 1, "L": 3})
+    z["ppm_rywala"] = (z["Pts"] - punkty_rywala_w_meczu) / (z["MP"] - 1)
+    return z
 
 
 # --- Model Poissona -----------------------------------------------------------------------------
@@ -264,14 +272,57 @@ def analiza_formacji(m, tabela_ligowa=None):
                      "porównanie uwzględnia wyłącznie dom/wyjazd i formację rywala.",
         }
     else:
-        z_sila = m.merge(tabela_ligowa, on="Opponent", how="left")
-        brak = z_sila.loc[z_sila["ppm_rywala"].isna(), "Opponent"].tolist()
-        srednie = {}
-        for nazwa, x in {FORMACJA_ANALIZOWANA: z_sila[z_sila["Formation"] == FORMACJA_ANALIZOWANA],
-                         "pozostale": z_sila[z_sila["Formation"] != FORMACJA_ANALIZOWANA]}.items():
-            srednie[nazwa] = float(x["ppm_rywala"].mean())
-        wynik["sila_rywala"] = {"dostepna": True, "srednia_ppm_rywala": srednie, "rywale_bez_dopasowania": brak}
+        wynik["sila_rywala"] = kontrola_sily_rywala(dolacz_sile_rywala(m, tabela_ligowa))
     return wynik
+
+
+def regresja_ols(y, zmienne):
+    """OLS z wyrazem wolnym; zwraca R2, liczbę stopni swobody i współczynniki z błędem, p i 95% CI.
+
+    zmienne: słownik {nazwa: wektor}. Błędy standardowe klasyczne (homoskedastyczne), rozkład t.
+    """
+    y = np.asarray(y, dtype=float)
+    X = np.column_stack([np.ones(len(y))] + [np.asarray(v, dtype=float) for v in zmienne.values()])
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    reszty = y - X @ beta
+    df = len(y) - X.shape[1]
+    se = np.sqrt(np.diag(reszty @ reszty / df * np.linalg.inv(X.T @ X)))
+    t_krytyczne = stats.t.ppf(0.975, df)
+    wynik = {"n": len(y), "df": df, "r2": float(1 - reszty @ reszty / ((y - y.mean()) @ (y - y.mean())))}
+    for nazwa, b, blad in zip(zmienne, beta[1:], se[1:]):
+        wynik[nazwa] = {"b": float(b), "se": float(blad), "p": float(2 * stats.t.sf(abs(b / blad), df)),
+                        "ci_dol": float(b - t_krytyczne * blad), "ci_gora": float(b + t_krytyczne * blad)}
+    return wynik
+
+
+def kontrola_sily_rywala(z):
+    """Czy różnica bilansu xG między 4-1-4-1 a resztą utrzymuje się po uwzględnieniu klasy rywala i miejsca meczu."""
+    brak = z.loc[z["ppm_rywala"].isna(), "Opponent"].tolist()
+    z = z.dropna(subset=["ppm_rywala"]).copy()
+    w_formacji = z["Formation"] == FORMACJA_ANALIZOWANA
+    ppm_grup = {FORMACJA_ANALIZOWANA: z.loc[w_formacji, "ppm_rywala"], "pozostale": z.loc[~w_formacji, "ppm_rywala"]}
+    test_ppm = stats.mannwhitneyu(*ppm_grup.values(), alternative="two-sided")
+    spearman = stats.spearmanr(z["ppm_rywala"], z["xGD"])
+    zmienna_formacji = w_formacji.astype(float).to_numpy()
+    dom = (z["Venue"] == "Home").astype(float).to_numpy()
+    ppm = z["ppm_rywala"].to_numpy()
+    y = z["xGD"].to_numpy()
+    return {
+        "dostepna": True,
+        "miara": "punkty na mecz rywala w lidze, bez meczu z Widzewem",
+        "n_meczow": len(z),
+        "srednia_ppm_rywala": {n: float(v.mean()) for n, v in ppm_grup.items()},
+        "mann_whitney_ppm_p": float(test_ppm.pvalue),
+        "korelacja_ppm_xgd": {"spearman_rho": float(spearman.statistic), "spearman_p": float(spearman.pvalue)},
+        "regresja": {
+            "zmienna_zalezna": "bilans xG w meczu",
+            "proste": regresja_ols(y, {"formacja": zmienna_formacji}),
+            "z_sila": regresja_ols(y, {"formacja": zmienna_formacji, "ppm_rywala": ppm}),
+            "pelne": regresja_ols(y, {"formacja": zmienna_formacji, "ppm_rywala": ppm, "dom": dom}),
+        },
+        "uwaga": "n jest małe, a dopasowanie obejmuje kilka zmiennych naraz; wynik jest opisowy, nie potwierdzający.",
+        "rywale_bez_dopasowania": brak,
+    }
 
 
 # --- Zawodnicy na 90 minut ----------------------------------------------------------------------

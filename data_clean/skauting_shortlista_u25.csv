@@ -1,0 +1,11 @@
+Miejsce,Zawodnik,Klub,Pozycja,Wiek,Minuty,Gole_bez_karnych,Asysty,Gole_bez_karnych_na_90,Asysty_na_90,Strzaly_na_90,Celne_na_90,Celnosc_proc,Konwersja_proc,Wynik,Do_25_lat
+1,Mohamed Lamine Diaby,Raków,FW,25,457,2,1,0.394,0.197,5.317,2.166,40.741,7.407,82.786,True
+2,Rafał Adamski,Legia Warsaw,"FW,MF",25,665,4,1,0.541,0.135,2.977,1.624,54.545,18.182,81.357,True
+3,Yannick Agnero,Lech Poznań,FW,23,792,5,0,0.568,0.0,3.636,1.705,46.875,15.625,78.5,True
+4,Pablo Rodríguez,Lech Poznań,"MF,FW",25,898,6,7,0.601,0.702,3.307,1.002,30.303,18.182,78.375,True
+5,Allahyar Sayyadmanesh,Lech Poznań,"MF,FW",25,511,5,0,0.881,0.0,2.818,1.585,56.25,31.25,76.821,True
+6,Ajdin Hasić,Cracovia,"MF,FW",25,1326,5,3,0.339,0.204,3.19,1.29,40.426,10.638,71.179,True
+7,Nik Prelec,Jagiellonia,FW,25,1007,5,2,0.447,0.179,2.234,0.894,40.0,20.0,65.446,True
+8,Michal Ševčík,Legia Warsaw,"MF,FW",24,725,4,0,0.497,0.0,2.855,1.117,39.13,17.391,64.821,True
+9,Marcel Reguła,Zagłębie Lubin,"MF,FW",20,1233,5,0,0.365,0.0,3.212,1.241,38.636,11.364,61.536,True
+10,Łukasz Zjawiński,Legia Warsaw,FW,25,1127,5,0,0.399,0.0,2.875,1.038,36.111,13.889,61.0,True
