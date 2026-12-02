@@ -58,7 +58,8 @@ plt.rcParams.update({
 
 def f2(x, znak=False):
     """Liczba z dwoma miejscami po przecinku (przecinek dziesiętny)."""
-    return f"{x:+.2f}".replace(".", ",") if znak else f"{x:.2f}".replace(".", ",")
+    tekst = f"{x:+.2f}" if znak else f"{x:.2f}"
+    return tekst.replace(".", ",").replace("-", "−")
 
 
 def odmiana_goli(n):

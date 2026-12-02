@@ -1,46 +1,96 @@
-# RTS – analiza Widzewa Łódź
+# RTS Widzew Łódź: analiza wyników i jakości szans
 
-Projekt zbiera statystyki RTS Widzew Łódź z serwisu [FBref](https://fbref.com), czyści je w Pythonie
-i na ich podstawie analizuje formę drużyny w sezonie 2026/27 Ekstraklasy
-(stan: 16 kolejek, 2026-12-02).
+Niezależny projekt analityczny (portfolio, użytek niekomercyjny i edukacyjny) o formie RTS Widzew Łódź w Ekstraklasie 2026/27. Pełny pipeline w Pythonie: pobranie statystyk meczowych, czyszczenie danych, model oczekiwanych punktów na podstawie xG i xGA, symulacja Monte Carlo, wykresy, analiza tekstowa i 3-stronicowy raport PDF. Projekt nie jest związany z klubem.
 
-**Wnioski z analizy:** [analiza_wynikow.md](analiza_wynikow.md)
+**Raport wykonawczy (PDF):** [raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf](raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf)
+**Pełna analiza i hipotezy do weryfikacji:** [analiza_wynikow.md](analiza_wynikow.md)
 
 ## Najważniejsze wyniki
 
-Bilans po 16 kolejkach: 3 W, 8 D, 5 L, 17 punktów, bramki 23:22.
+<!-- METRYKI:START -->
+| Wskaźnik | Wartość |
+|---|---|
+| Punkty (rzeczywiste / oczekiwane z xG i xGA) | 17 / 20,70 |
+| Bilans bramek | 23:22 (W–R–P 3–8–5) |
+| xG / xGA / bilans xG | 23,76 / 27,18 / −3,42 |
+| Monte Carlo: P(punkty ≤ rzeczywiste), przedział 5–95% | 25,58%, 13–29 pkt |
+| Bilans xG do 10. kolejki / później | +2,32 / −5,74 |
+| Bilans xG na mecz: 4-1-4-1 / pozostałe ustawienia | −0,78 / +0,52 |
+| Stan danych | 16. kolejka (2026-11-28) |
+<!-- METRYKI:END -->
 
-![Punkty po kolejkach](wykresy/01_punkty_po_kolejkach.png)
+Tabela i cała analiza są generowane z jednego pliku metryk (`data_clean/metryki_podsumowanie.json`), więc liczby w README, wykresach, analizie i raporcie PDF są zawsze spójne.
 
-Widzew zremisował 8 meczów, a 12 z 16 spotkań rozstrzygnęło się różnicą najwyżej jednego gola.
-Przy posiadaniu piłki co najmniej 50% drużyna wygrała tylko 1 z 10 meczów.
+<table>
+  <tr>
+    <td width="50%"><img src="wykresy/08_bilans_xg.png" alt="Bilans xG po kolejkach"></td>
+    <td width="50%"><img src="wykresy/09_srednia_kroczaca_xg_xga.png" alt="Średnia krocząca xG i xGA"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="wykresy/04_ustawienia.png" alt="Porównanie ustawień"></td>
+    <td width="50%"><img src="wykresy/10_zawodnicy_na_90.png" alt="Zawodnicy na 90 minut"></td>
+  </tr>
+</table>
 
-![Posiadanie a wynik](wykresy/03_posiadanie_a_wynik.png)
+## Architektura
 
-Pozostałe wykresy są w folderze [`wykresy/`](wykresy): bramki, bramki a xG, bilans xG, ustawienia, strzały zawodników i kartki.
+```mermaid
+flowchart LR
+    FB[FBref] -->|scrape_fbref.py| RAW[data_raw]
+    RAW -->|clean_data.py| CLEAN[data_clean]
+    MAN[data_manual: xG i xGA] --> MODEL
+    CLEAN --> MODEL[model_statystyczny.py]
+    MODEL --> JSON[metryki_podsumowanie.json]
+    JSON --> WYK[wykresy.py]
+    JSON --> ANA[generuj_analize.py]
+    WYK --> PNG[wykresy PNG]
+    ANA --> MD[analiza_wynikow.md]
+    PNG --> PDF[generuj_raport_pdf.py]
+    MD --> PDF
+    JSON --> PDF
+    PDF --> RAPORT[raport PDF]
+```
 
-## Struktura projektu
+Warstwy danych są rozdzielone: `data_raw/` zawiera surowe tabele bez zmian, `data_clean/` dane po czyszczeniu, a `data_manual/` dane wprowadzone ręcznie (xG i xGA).
+
+## Model statystyczny
+
+Wszystkie metryki liczy `analiza_python/model_statystyczny.py` i zapisuje do JSON.
+
+- **Oczekiwane punkty (xPts).** Dla każdego meczu niezależne rozkłady Poissona z xG i xGA jako średnimi liczby goli obu drużyn. Z macierzy wyników wynikają prawdopodobieństwa wygranej, remisu i porażki, a z nich oczekiwane punkty. Wynik porównywany jest z punktami rzeczywistymi oraz z punktami z bilansu bramek (ten sam model ze średnimi sezonowymi).
+- **Symulacja Monte Carlo.** Losowanie wyniku każdego meczu z tych samych rozkładów (10 000 przebiegów, stałe ziarno, wynik odtwarzalny). Daje rozkład punktów przy danej jakości szans i prawdopodobieństwo wyniku nie wyższego niż rzeczywisty.
+- **Średnia krocząca** (okno 5 meczów) dla xG, xGA i ich bilansu.
+- **Korelacje** posiadania piłki z xG, xGA i bilansem xG (Pearson i Spearman z p-value), z adnotacją o małej próbie.
+- **Analiza ustawień** z kontekstem dom/wyjazd i formacji rywala oraz testem Manna-Whitneya. Punkt zaczepienia na tabelę ligową (siła rywala) jest przygotowany w kodzie.
+- **Zawodnicy na 90 minut** (próg minut, bez bramkarzy): strzały, celne strzały, konwersja, faule i kartki.
+
+## Struktura repozytorium
 
 ```
 RTS/
-├── analiza_wynikow.md       # wnioski i rekomendacje
-├── analiza_python/
-│   └── wykresy.py           # generuje wykresy z data_clean/
-├── wykresy/                 # wygenerowane wykresy PNG
-├── data_raw/                # surowe tabele zapisane przez scraper (bez zmian)
-├── data_clean/              # dane po czyszczeniu (CSV) oraz sumy drużynowe
-├── data_manual/             # dane wprowadzone ręcznie (xG i xGA)
-├── scripts_python/
+├── scripts_python/            # ETL
 │   ├── config.py              # ścieżki warstw danych i definicje tabel FBref
 │   ├── fbref_client.py        # sesja Chrome z przerwami między żądaniami
-│   ├── scrape_fbref.py        # pobranie wszystkich tabel w jednej sesji do data_raw/
-│   └── clean_data.py          # czyszczenie data_raw/ -> data_clean/
+│   ├── scrape_fbref.py        # wszystkie tabele w jednej sesji do data_raw/
+│   └── clean_data.py          # czyszczenie data_raw/ do data_clean/
+├── analiza_python/
+│   ├── model_statystyczny.py  # metryki, xPts, Monte Carlo, korelacje
+│   ├── wykresy.py             # wykresy 300 DPI w stylu klubowym
+│   ├── szablon_analizy.md     # szablon analizy (liczby jako placeholdery)
+│   ├── generuj_analize.py     # analiza_wynikow.md i tabela w README z metryk
+│   └── generuj_raport_pdf.py  # raport PDF przez headless Chrome
+├── data_raw/                  # surowe tabele
+├── data_clean/                # dane po czyszczeniu i metryki
+├── data_manual/               # xG i xGA wprowadzone ręcznie
+├── wykresy/                   # wykresy PNG
+├── raport/                    # raport PDF
+├── analiza_wynikow.md         # analiza i hipotezy do weryfikacji
 └── requirements.txt
 ```
 
 ## Uruchomienie
 
-Wymagany jest Python 3.10+ i przeglądarka Chrome (tylko dla scraperów).
+Wymagany jest Python 3.10+ oraz przeglądarka Chrome (scraper i generowanie PDF).
 
 ```bash
 python -m venv .venv
@@ -49,41 +99,38 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### Wykresy (nie wymaga pobierania danych)
-
-Dane są już w repozytorium w `data_clean/`, więc wystarczy:
+Dane są w repozytorium, więc analizę można odtworzyć bez pobierania:
 
 ```bash
-python analiza_python/wykresy.py
+python analiza_python/model_statystyczny.py   # metryki do data_clean/metryki_podsumowanie.json
+python analiza_python/wykresy.py              # wykresy do wykresy/
+python analiza_python/generuj_analize.py      # analiza_wynikow.md i tabela w README
+python analiza_python/generuj_raport_pdf.py   # raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf
 ```
 
-Wykresy zapisują się w folderze `wykresy/`.
-
-### Odświeżenie danych
-
-Skrypty korzystają ze ścieżek wyliczanych od katalogu głównego projektu, więc można je uruchamiać z dowolnego miejsca:
+Odświeżenie danych:
 
 ```bash
 python scripts_python/scrape_fbref.py   # wszystkie tabele w jednej sesji Chrome do data_raw/
-python scripts_python/clean_data.py     # czyszczenie data_raw/ -> data_clean/
+python scripts_python/clean_data.py     # czyszczenie data_raw/ do data_clean/
 ```
 
-Scraper otwiera okno Chrome. FBref chroni się Cloudflare, więc zabezpieczenie trzeba rozwiązać raz,
-na początku sesji, i nacisnąć Enter w konsoli. Między stronami scraper zachowuje przerwy ograniczające
-liczbę zapytań. Dla tabel bez pliku w `data_raw/` czyszczenie jest pomijane.
+Scraper otwiera okno Chrome. FBref chroni się Cloudflare, więc zabezpieczenie trzeba rozwiązać raz na początku sesji i nacisnąć Enter w konsoli. Między stronami scraper zachowuje przerwy ograniczające liczbę zapytań. Plik z xG i xGA (`data_manual/widzew_xg.csv`) należy uzupełniać ręcznie. Czyszczenie pomija tabele, dla których nie ma pliku w `data_raw/`. Ścieżka do Chrome może być ustawiona zmienną `CHROME_PATH`.
 
-## Dane i ograniczenia
+## Dane, źródła i atrybucja
 
-- Źródło statystyk: FBref. Dla Ekstraklasy FBref nie udostępnia xG ani minut goli.
-- xG i xGA Widzewa (`data_manual/widzew_xg.csv`) są wpisane ręcznie z zewnętrznego serwisu statystycznego. To model
-  jednego dostawcy, więc wartości mogą się różnić od innych źródeł. Scrapery nie pobierają xG, bo regulaminy
-  serwisów z xG zabraniają automatycznego pobierania danych.
-- 16 meczów to mała próba, więc wnioski są sygnałami, a nie dowodami.
-- W tabelach zawodników FBref występują wiersze zbiorcze (`Squad Total`, `Opponent Total`). Czyszczenie wydziela je
-  do pliku `data_clean/widzew_sumy_druzynowe.csv`, więc tabele zawodników zawierają wyłącznie zawodników.
-- Braki w danych są uzupełniane świadomie: liczniki zerem, wskaźniki (na 90 minut, procenty) pozostają puste,
-  a pola tekstowe dostają pusty ciąg.
+- Statystyki meczowe: FBref / Sports Reference. Dla Ekstraklasy FBref nie udostępnia xG ani minut goli.
+- xG i xGA: ręcznie wprowadzone dane z zewnętrznego modelu statystycznego. To model jednego dostawcy, więc wartości mogą się różnić od innych źródeł. Scraper nie pobiera xG, bo regulaminy serwisów z xG zabraniają automatycznego pobierania danych.
+- Projekt ma charakter niekomercyjny i edukacyjny.
+- Tabele zawodników zawierają wyłącznie zawodników. Wiersze zbiorcze FBref (`Squad Total`, `Opponent Total`) czyszczenie wydziela do `data_clean/widzew_sumy_druzynowe.csv`.
+- Braki w danych są uzupełniane świadomie: liczniki zerem, wskaźniki (na 90 minut, procenty) pozostają puste, a pola tekstowe dostają pusty ciąg.
+
+## Ograniczenia i dalszy rozwój
+
+- Próba obejmuje kilkanaście meczów, więc wnioski są sygnałami do weryfikacji, a p-value mają charakter opisowy.
+- Brak tabeli ligowej: siła rywala nie jest jeszcze kontrolowana w porównaniu ustawień. Moduł z danymi całej ligi jest kolejnym krokiem.
+- Brak minut goli i danych eventowych (lokalizacja strat, sekwencje, stałe fragmenty), które pozwoliłyby zweryfikować hipotezy z analizy.
 
 ## Technologie
 
-Python, pandas, matplotlib, Selenium.
+Python, pandas, NumPy, SciPy, matplotlib, adjustText, Pillow, Selenium, headless Chrome.

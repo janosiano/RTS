@@ -18,6 +18,17 @@ ROOT = Path(__file__).resolve().parent.parent
 SZABLON = ROOT / "analiza_python" / "szablon_analizy.md"
 METRYKI = ROOT / "data_clean" / "metryki_podsumowanie.json"
 WYNIK = ROOT / "analiza_wynikow.md"
+README = ROOT / "README.md"
+ZNACZNIK_START, ZNACZNIK_KONIEC = "<!-- METRYKI:START -->", "<!-- METRYKI:END -->"
+BLOK_README = """| Wskaźnik | Wartość |
+|---|---|
+| Punkty (rzeczywiste / oczekiwane z xG i xGA) | {{ bilans.punkty|int }} / {{ punkty_oczekiwane.xpts_z_xg|f2 }} |
+| Bilans bramek | {{ bilans.gole_zdobyte|int }}:{{ bilans.gole_stracone|int }} (W–R–P {{ bilans.w|int }}–{{ bilans.d|int }}–{{ bilans.l|int }}) |
+| xG / xGA / bilans xG | {{ xg.xg|f2 }} / {{ xg.xga|f2 }} / {{ xg.xgd|f2s }} |
+| Monte Carlo: P(punkty ≤ rzeczywiste), przedział {{ monte_carlo.poziom_dolny|int }}–{{ monte_carlo.poziom_gorny|int }}% | {{ monte_carlo.p_nie_wiecej_niz_rzeczywiste|proc2 }}, {{ monte_carlo.percentyl_5|int }}–{{ monte_carlo.percentyl_95|int }} pkt |
+| Bilans xG do {{ xg.przelom.kolejka_przelomu|int }}. kolejki / później | {{ xg.przelom.przed.xgd|f2s }} / {{ xg.przelom.po.xgd|f2s }} |
+| Bilans xG na mecz: {{ formacje.analizowana }} / pozostałe ustawienia | {{ formacje.grupy.4-1-4-1.xgd_na_mecz|f2s }} / {{ formacje.grupy.pozostale.xgd_na_mecz|f2s }} |
+| Stan danych | {{ meta.stan_na_kolejke|int }}. kolejka ({{ meta.data_ostatniego_meczu }}) |"""
 
 PLACEHOLDER = re.compile(r"\{\{\s*([\w.\-]+)\s*(?:\|\s*(\w+))?\s*\}\}")
 FORMATY = {
@@ -104,6 +115,21 @@ def renderuj(szablon, kontekst):
     return PLACEHOLDER.sub(podstaw, szablon)
 
 
+def aktualizuj_readme(kontekst):
+    """Wstawia tabelę kluczowych liczb do README między znacznikami METRYKI."""
+    if not README.exists():
+        return
+    tekst = README.read_text(encoding="utf-8")
+    if ZNACZNIK_START not in tekst or ZNACZNIK_KONIEC not in tekst:
+        print("Info: README bez znaczników METRYKI, pominięto aktualizację tabeli")
+        return
+    blok = renderuj(BLOK_README, kontekst)
+    nowy = re.sub(re.escape(ZNACZNIK_START) + r".*?" + re.escape(ZNACZNIK_KONIEC),
+                  lambda _: "\n".join([ZNACZNIK_START, blok, ZNACZNIK_KONIEC]), tekst, flags=re.S)
+    README.write_text(nowy, encoding="utf-8", newline="\n")
+    print(f"Zapisano: {README}")
+
+
 def main():
     if not METRYKI.exists():
         raise SystemExit("Błąd: brak metryki_podsumowanie.json, najpierw uruchom model_statystyczny.py")
@@ -119,6 +145,7 @@ def main():
     tekst = re.sub(r"<!--.*?-->\n", "", tekst, flags=re.S)
     WYNIK.write_text(tekst, encoding="utf-8", newline="\n")
     print(f"Zapisano: {WYNIK}")
+    aktualizuj_readme(kontekst)
     return 0
 
 
