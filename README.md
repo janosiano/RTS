@@ -17,7 +17,7 @@ Przy posiadaniu piłki co najmniej 50% drużyna wygrała tylko 1 z 10 meczów.
 
 ![Posiadanie a wynik](wykresy/03_posiadanie_a_wynik.png)
 
-Pozostałe wykresy są w folderze [`wykresy/`](wykresy): bramki, ustawienia, strzały zawodników i kartki.
+Pozostałe wykresy są w folderze [`wykresy/`](wykresy): bramki, bramki a xG, bilans xG, ustawienia, strzały zawodników i kartki.
 
 ## Struktura projektu
 
@@ -75,7 +75,10 @@ zabezpieczenie w przeglądarce, poczekać na załadowanie strony i nacisnąć En
 
 ## Dane i ograniczenia
 
-- Źródło: FBref. Dla Ekstraklasy nie ma xG ani minut goli.
+- Źródło statystyk: FBref. Dla Ekstraklasy FBref nie udostępnia xG ani minut goli.
+- xG i xGA Widzewa (`data_clean/widzew_xg.csv`) są wpisane ręcznie z zewnętrznego serwisu statystycznego. To model
+  jednego dostawcy, więc wartości mogą się różnić od innych źródeł. Scrapery nie pobierają xG, bo regulaminy
+  serwisów z xG zabraniają automatycznego pobierania danych.
 - 16 meczów to mała próba, więc wnioski są sygnałami, a nie dowodami.
 - W tabelach zawodników FBref występują wiersze zbiorcze (`Squad Total`, `Opponent Total`), które trzeba
   pomijać przy analizie na poziomie zawodników.

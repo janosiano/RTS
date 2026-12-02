@@ -113,3 +113,36 @@ ax.set_xlabel("Żółte kartki")
 ax.set_xticks(range(0, int(kart["Performance_CrdY"].max()) + 1))
 ax.set_title(f"Żółte kartki zawodników (drużyna razem: {zolte_druzyna})")
 zapisz("06_kartki.png")
+
+
+# 7. Bramki a xG
+xg = pd.read_csv(DANE / "widzew_xg.csv")
+mecze_xg = mecze.merge(xg[["Date", "xG", "xGA"]], on="Date")
+fig, ax = plt.subplots(figsize=(9, 4.5))
+ax.bar(mecze_xg["Kolejka"] - szer / 2, mecze_xg["GF"], szer, label="Bramki", color="#1565c0")
+ax.bar(mecze_xg["Kolejka"] + szer / 2, mecze_xg["xG"], szer, label="xG", color="#90a4ae")
+ax.set_xticks(mecze_xg["Kolejka"])
+ax.set_xlabel("Kolejka")
+ax.set_ylabel("Bramki / xG")
+ax.set_title(f"Bramki a xG Widzewa (bramki {int(mecze_xg['GF'].sum())}, xG {mecze_xg['xG'].sum():.1f})")
+ax.legend()
+zapisz("07_bramki_a_xg.png")
+
+
+# 8. Bilans xG (xG - xGA) po kolejkach
+mecze_xg["xGD"] = mecze_xg["xG"] - mecze_xg["xGA"]
+fig, ax = plt.subplots(figsize=(9, 4.5))
+ax.bar(mecze_xg["Kolejka"], mecze_xg["xGD"], color=["#2e7d32" if v >= 0 else "#c62828" for v in mecze_xg["xGD"]])
+ax.axhline(0, color="black", linewidth=1)
+ax.set_xticks(mecze_xg["Kolejka"])
+ax.set_xlabel("Kolejka")
+ax.set_ylabel("xG - xGA w meczu")
+ax2 = ax.twinx()
+ax2.plot(mecze_xg["Kolejka"], mecze_xg["xGD"].cumsum(), color="black", marker="o")
+ax2.set_ylabel("Bilans narastająco")
+ax2.spines["top"].set_visible(False)
+ax.set_title(
+    f"Bilans xG Widzewa (xG {mecze_xg['xG'].sum():.1f}, xGA {mecze_xg['xGA'].sum():.1f}, "
+    f"różnica {mecze_xg['xGD'].sum():+.1f})"
+)
+zapisz("08_bilans_xg.png")
