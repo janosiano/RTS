@@ -2,18 +2,18 @@
 
 Projekt zbiera statystyki RTS Widzew Łódź z serwisu [FBref](https://fbref.com), czyści je w Pythonie
 i na ich podstawie analizuje formę drużyny w sezonie 2026/27 Ekstraklasy
-(stan: 14 kolejek, 2026-11-14).
+(stan: 16 kolejek, 2026-12-02).
 
 **Wnioski z analizy:** [analiza_wynikow.md](analiza_wynikow.md)
 
 ## Najważniejsze wyniki
 
-Bilans po 14 kolejkach: 2 W, 8 D, 4 L, 14 punktów, bramki 20:19.
+Bilans po 16 kolejkach: 3 W, 8 D, 5 L, 17 punktów, bramki 23:22.
 
 ![Punkty po kolejkach](wykresy/01_punkty_po_kolejkach.png)
 
-Widzew zremisował 8 meczów, a 12 z 14 spotkań rozstrzygnęło się różnicą najwyżej jednego gola.
-Drużyna nie wygrała żadnego z 8 meczów, w których miała co najmniej 50% posiadania piłki.
+Widzew zremisował 8 meczów, a 12 z 16 spotkań rozstrzygnęło się różnicą najwyżej jednego gola.
+Przy posiadaniu piłki co najmniej 50% drużyna wygrała tylko 1 z 10 meczów.
 
 ![Posiadanie a wynik](wykresy/03_posiadanie_a_wynik.png)
 
@@ -76,7 +76,7 @@ zabezpieczenie w przeglądarce, poczekać na załadowanie strony i nacisnąć En
 ## Dane i ograniczenia
 
 - Źródło: FBref. Dla Ekstraklasy nie ma xG ani minut goli.
-- 14 meczów to mała próba, więc wnioski są sygnałami, a nie dowodami.
+- 16 meczów to mała próba, więc wnioski są sygnałami, a nie dowodami.
 - W tabelach zawodników FBref występują wiersze zbiorcze (`Squad Total`, `Opponent Total`), które trzeba
   pomijać przy analizie na poziomie zawodników.
 

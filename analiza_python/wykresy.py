@@ -70,7 +70,7 @@ ax.axvline(50, color="grey", linestyle="--", linewidth=1)
 ax.axhline(0, color="grey", linewidth=1)
 ax.set_xlabel("Posiadanie piłki (%)")
 ax.set_ylabel("Bilans bramek w meczu")
-ax.set_title("Posiadanie piłki a wynik (brak wygranych przy >= 50%)")
+ax.set_title("Posiadanie piłki a wynik (1 wygrana w 10 meczach przy >= 50%)")
 ax.legend(title="Wynik")
 zapisz("03_posiadanie_a_wynik.png")
 
