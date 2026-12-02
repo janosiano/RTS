@@ -48,7 +48,7 @@
     "mecze_rywale": [
       {
         "kolejka": 8,
-        "rywal": "Legia Warsaw",
+        "rywal": "Legia Warszawa",
         "wynik": "1:1"
       },
       {
@@ -1136,7 +1136,7 @@
     {
       "kolejka": 8,
       "data": "2026-09-13",
-      "rywal": "Legia Warsaw",
+      "rywal": "Legia Warszawa",
       "miejsce": "Away",
       "wynik": "D",
       "gole_zdobyte": 1,

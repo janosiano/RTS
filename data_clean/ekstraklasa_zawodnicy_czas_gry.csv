@@ -1,7 +1,7 @@
 Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playing_Time_Mn/MP,Playing_Time_Min%,Playing_Time_90s,Starts_Starts,Starts_Mn/Start,Starts_Compl,Subs_Subs,Subs_Mn/Sub,Subs_unSub,Team_Success_PPM,Team_Success_onG,Team_Success_onGA,Team_Success_+/-,Team_Success_+/-90,Team_Success_On-Off,Matches
 1,Sławomir Abramowicz,pl POL,GK,Jagiellonia,Jagiellonia,22-176,2004,13,1170,90.0,86.7,13.0,13,90.0,13,0,,2,1.38,18,21,-3,-0.23,-1.23,Matches
 2,Kellyn Acosta,us USA,"MF,DF",Pogoń Szczecin,Pogoń Szczecin,31-131,1995,14,622,44.0,46.1,6.9,6,78.0,1,8,19.0,1,1.93,9,7,2,0.29,-0.33,Matches
-3,Rafał Adamski,pl POL,"FW,MF",Legia Warsaw,Legia Warsaw,25-011,2001,13,665,51.0,46.2,7.4,7,73.0,4,6,26.0,0,2.0,18,4,14,1.89,2.01,Matches
+3,Rafał Adamski,pl POL,"FW,MF",Legia Warszawa,Legia Warszawa,25-011,2001,13,665,51.0,46.2,7.4,7,73.0,4,6,26.0,0,2.0,18,4,14,1.89,2.01,Matches
 4,Ronaldo Afonso,st STP,MF,Radomiak,Radomiak,26-144,2000,14,1018,73.0,70.7,11.3,13,75.0,1,1,45.0,1,0.86,11,24,-13,-1.15,-1.15,Matches
 5,Jeremy Agbonifo,se SWE,"MF,FW",Jagiellonia,Jagiellonia,21-039,2005,11,335,30.0,24.8,3.7,3,49.0,0,8,23.0,1,1.36,7,6,1,0.27,0.45,Matches
 6,Mads Agger,dk DEN,"FW,MF",Pogoń Szczecin,Pogoń Szczecin,26-346,1999,1,29,29.0,2.1,0.3,0,,0,1,29.0,0,0.0,0,1,-1,-3.1,-3.65,Matches
@@ -19,9 +19,9 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 18,Amir Al Ammari,iq IRQ,MF,Cracovia,Cracovia,29-128,1997,16,1270,79.0,88.2,14.1,14,89.0,12,2,15.0,0,1.13,16,22,-6,-0.43,-1.48,Matches
 19,Janis Antiste,fr FRA,"FW,MF",Górnik Zabrze,Górnik Zabrze,24-106,2002,10,454,45.0,31.5,5.0,5,67.0,0,5,23.0,0,2.0,6,6,0,0.0,-0.91,Matches
 20,José Antonio,es ESP,"FW,MF",Wieczysta,Wieczysta,22-127,2004,9,371,41.0,25.8,4.1,4,59.0,0,5,27.0,0,0.89,5,4,1,0.24,1.25,Matches
-21,Henrique Arreiol,pt POR,MF,Legia Warsaw,Legia Warsaw,21-164,2005,9,279,31.0,19.4,3.1,2,78.0,0,7,18.0,7,2.0,5,3,2,0.65,-0.21,Matches
-22,Zoran Arsenić,hr CRO,DF,Legia Warsaw,Legia Warsaw,32-183,1994,4,181,45.0,12.6,2.0,2,85.0,1,2,6.0,9,2.5,5,3,2,0.99,0.21,Matches
-23,Rafał Augustyniak,pl POL,DF,Legia Warsaw,Legia Warsaw,33-049,1993,16,1440,90.0,100.0,16.0,16,90.0,16,0,,0,1.88,28,15,13,0.81,,Matches
+21,Henrique Arreiol,pt POR,MF,Legia Warszawa,Legia Warszawa,21-164,2005,9,279,31.0,19.4,3.1,2,78.0,0,7,18.0,7,2.0,5,3,2,0.65,-0.21,Matches
+22,Zoran Arsenić,hr CRO,DF,Legia Warszawa,Legia Warszawa,32-183,1994,4,181,45.0,12.6,2.0,2,85.0,1,2,6.0,9,2.5,5,3,2,0.99,0.21,Matches
+23,Rafał Augustyniak,pl POL,DF,Legia Warszawa,Legia Warszawa,33-049,1993,16,1440,90.0,100.0,16.0,16,90.0,16,0,,0,1.88,28,15,13,0.81,,Matches
 24,Lamine Ba,mr MTN,DF,Śląsk Wrocław,Śląsk Wrocław,29-100,1997,14,1233,88.0,85.6,13.7,14,88.0,12,0,,0,0.86,15,24,-9,-0.66,-0.22,Matches
 25,Baena,es ESP,MF,Widzew Łódź,Widzew Łódź,26-050,2000,6,317,53.0,22.0,3.5,3,80.0,1,3,26.0,0,1.0,7,7,0,0.0,-0.08,Matches
 26,Daniel Bak,pl POL,FW,Korona Kielce,Korona Kielce,21-053,2005,15,324,22.0,22.5,3.6,2,53.0,0,13,17.0,1,1.0,1,10,-9,-2.5,-2.42,Matches
@@ -42,10 +42,10 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 41,Paulo Bernardo,pt POR,MF,Górnik Zabrze,Górnik Zabrze,24-312,2002,15,1071,71.0,74.4,11.9,14,75.0,3,1,20.0,0,2.07,17,11,6,0.5,-0.47,Matches
 42,Mohamed Berte,be BEL,"MF,FW",Cracovia,Cracovia,24-252,2002,12,552,46.0,38.3,6.1,6,70.0,1,6,23.0,0,1.08,13,11,2,0.33,0.93,Matches
 43,Bartosz Białek,pl POL,FW,Wieczysta,Wieczysta,25-021,2001,11,137,12.0,9.5,1.5,0,,0,11,12.0,0,0.64,2,6,-4,-2.63,-2.14,Matches
-44,Wahan Biczachczian,am ARM,"FW,MF",Legia Warsaw,Legia Warsaw,27-146,1999,6,145,24.0,10.1,1.6,0,,0,6,24.0,0,2.17,5,3,2,1.24,0.48,Matches
+44,Wahan Biczachczian,am ARM,"FW,MF",Legia Warszawa,Legia Warszawa,27-146,1999,6,145,24.0,10.1,1.6,0,,0,6,24.0,0,2.17,5,3,2,1.24,0.48,Matches
 45,Wiktor Biedrzycki,pl POL,DF,Wisła Kraków,Wisła Kraków,29-124,1997,0,0,,,0.0,0,,0,0,,16,,0,0,0,0.0,,Matches
 46,Jan Biegański,pl POL,MF,Pogoń Szczecin,Pogoń Szczecin,23-363,2002,12,607,51.0,45.0,6.7,8,68.0,1,4,16.0,3,1.67,9,10,-1,-0.15,-1.12,Matches
-47,Jan Bienduga,pl POL,GK,Legia Warsaw,Legia Warsaw,18-106,2008,0,0,,,0.0,0,,0,0,,3,,0,0,0,0.0,,Matches
+47,Jan Bienduga,pl POL,GK,Legia Warszawa,Legia Warszawa,18-106,2008,0,0,,,0.0,0,,0,0,,3,,0,0,0,0.0,,Matches
 48,Stipe Biuk,hr CRO,"MF,FW",Widzew Łódź,Widzew Łódź,23-341,2002,11,717,65.0,49.8,8.0,7,83.0,3,4,34.0,0,1.0,9,11,-2,-0.25,-0.62,Matches
 49,Jérémy Blasco,fr FRA,DF,Radomiak,Radomiak,27-293,1999,2,6,3.0,0.4,0.1,0,,0,2,3.0,4,3.0,0,0,0,0.0,0.82,Matches
 50,Alexander Bobek,pl POL,GK,Cracovia,Cracovia,22-239,2004,0,0,,,0.0,0,,0,0,,7,,0,0,0,0.0,,Matches
@@ -61,7 +61,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 60,Nikolaos Botis,gr GRE,GK,Pogoń Szczecin,Pogoń Szczecin,22-246,2004,1,90,90.0,6.7,1.0,1,90.0,1,0,,6,0.0,0,3,-3,-3.0,-3.71,Matches
 61,Yacine Bourhane,km COM,MF,Motor Lublin,Motor Lublin,28-063,1998,14,1052,75.0,73.1,11.7,13,79.0,5,1,30.0,0,1.36,18,22,-4,-0.34,-0.57,Matches
 62,Marko Božič,si SVN,MF,Wisła Kraków,Wisła Kraków,28-202,1998,15,1041,69.0,72.3,11.6,13,76.0,2,2,26.0,0,1.67,18,15,3,0.26,0.26,Matches
-63,Ivan Brkić,hr CRO,GK,Legia Warsaw,Legia Warsaw,31-156,1995,0,0,,,0.0,0,,0,0,,13,,0,0,0,0.0,,Matches
+63,Ivan Brkić,hr CRO,GK,Legia Warszawa,Legia Warszawa,31-156,1995,0,0,,,0.0,0,,0,0,,13,,0,0,0,0.0,,Matches
 64,Arvid Brorsson,se SWE,DF,Raków,Raków,27-208,1999,4,177,44.0,12.3,2.0,2,78.0,1,2,11.0,9,0.75,2,10,-8,-4.07,-4.14,Matches
 65,Isak Brusberg,se SWE,MF,Raków,Raków,20-088,2006,7,163,23.0,11.3,1.8,1,61.0,0,6,17.0,9,0.86,3,3,0,0.0,0.49,Matches
 66,Krystian Brzozowski,pl POL,DF,Motor Lublin,Motor Lublin,18-080,2008,0,0,,,0.0,0,,0,0,,5,,0,0,0,0.0,,Matches
@@ -79,7 +79,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 78,Nikodem Całko,pl POL,DF,Raków,Raków,18-022,2008,0,0,,,0.0,0,,0,0,,1,,0,0,0,0.0,,Matches
 79,Christopher Cheng,no NOR,DF,Widzew Łódź,Widzew Łódź,25-036,2001,6,366,61.0,25.4,4.1,4,73.0,2,2,38.0,2,1.0,7,5,2,0.49,0.58,Matches
 80,Igor Chmielewski,pl POL,DF,Korona Kielce,Korona Kielce,19-064,2007,0,0,,,0.0,0,,0,0,,2,,0,0,0,0.0,,Matches
-81,Kacper Chodyna,pl POL,MF,Legia Warsaw,Legia Warsaw,27-192,1999,9,532,59.0,36.9,5.9,6,83.0,4,3,11.0,6,1.67,8,9,-1,-0.17,-1.56,Matches
+81,Kacper Chodyna,pl POL,MF,Legia Warszawa,Legia Warszawa,27-192,1999,9,532,59.0,36.9,5.9,6,83.0,4,3,11.0,6,1.67,8,9,-1,-0.17,-1.56,Matches
 82,Jakub Chrapusta,pl POL,GK,Cracovia,Cracovia,17-230,2009,0,0,,,0.0,0,,0,0,,13,,0,0,0,0.0,,Matches
 83,Tobias Christensen,no NOR,"MF,FW",Wieczysta,Wieczysta,26-205,2000,16,1161,73.0,80.6,12.9,14,79.0,4,2,30.0,0,0.69,16,22,-6,-0.47,1.15,Matches
 84,Irodotos Christodoulou,cy CYP,DF,Śląsk Wrocław,Śląsk Wrocław,24-215,2002,5,405,81.0,28.1,4.5,5,81.0,4,0,,4,1.0,4,7,-3,-0.67,-0.06,Matches
@@ -88,7 +88,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 87,Konrad Ciszek,pl POL,DF,Korona Kielce,Korona Kielce,19-059,2007,3,70,23.0,4.9,0.8,1,57.0,0,2,7.0,7,1.33,1,1,0,0.0,0.66,Matches
 88,Adam Ciućka,pl POL,MF,Śląsk Wrocław,Śląsk Wrocław,18-320,2008,10,235,24.0,16.3,2.6,0,,0,10,24.0,3,0.7,5,8,-3,-1.15,-0.63,Matches
 89,Valentin Cojocaru,ro ROU,GK,Pogoń Szczecin,Pogoń Szczecin,31-062,1995,14,1259,90.0,93.3,14.0,14,90.0,13,0,,0,1.93,24,13,11,0.79,4.74,Matches
-90,Antonio Čolak,hr CRO,FW,Legia Warsaw,Legia Warsaw,33-076,1993,1,7,7.0,0.5,0.1,0,,0,1,7.0,6,0.0,0,0,0,0.0,-0.82,Matches
+90,Antonio Čolak,hr CRO,FW,Legia Warszawa,Legia Warszawa,33-076,1993,1,7,7.0,0.5,0.1,0,,0,1,7.0,6,0.0,0,0,0,0.0,-0.82,Matches
 91,David Čolina,hr CRO,"MF,DF",Zagłębie Lubin,Zagłębie Lubin,26-136,2000,12,711,59.0,49.4,7.9,9,72.0,1,3,22.0,0,1.5,11,10,1,0.13,0.13,Matches
 92,Fábio Conceição,pt POR,"MF,FW",Motor Lublin,Motor Lublin,25-218,2001,16,934,58.0,64.9,10.4,10,76.0,1,6,30.0,0,1.25,18,17,1,0.1,0.81,Matches
 93,Rodrigo Conceição,pt POR,"DF,MF",Jagiellonia,Jagiellonia,26-334,2000,15,945,63.0,70.0,10.5,9,83.0,5,6,33.0,0,1.6,17,18,-1,-0.1,-0.1,Matches
@@ -109,7 +109,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 108,Wiktor Dej,pl POL,MF,Cracovia,Cracovia,19-013,2007,1,26,26.0,1.8,0.3,0,,0,1,26.0,13,0.0,1,1,0,0.0,0.25,Matches
 109,Karol Delikat,pl POL,MF,Lech Poznań,Lech Poznań,18-266,2008,1,13,13.0,1.0,0.1,0,,0,1,13.0,4,3.0,2,0,2,13.85,12.7,Matches
 110,Malaly Dembélé,fr FRA,FW,Śląsk Wrocław,Śląsk Wrocław,29-168,1997,16,913,57.0,63.4,10.1,10,72.0,1,6,32.0,0,0.81,14,21,-7,-0.69,-0.18,Matches
-111,Robert Deziel,us USA,DF,Legia Warsaw,Legia Warsaw,21-155,2005,15,1237,82.0,85.9,13.7,14,88.0,9,1,12.0,1,1.8,21,13,8,0.58,-1.63,Matches
+111,Robert Deziel,us USA,DF,Legia Warszawa,Legia Warszawa,21-155,2005,15,1237,82.0,85.9,13.7,14,88.0,9,1,12.0,1,1.8,21,13,8,0.58,-1.63,Matches
 112,Adrián Diéguez,es ESP,DF,Radomiak,Radomiak,30-301,1996,5,333,67.0,23.1,3.7,5,67.0,2,0,,7,0.8,4,12,-8,-2.16,-1.76,Matches
 113,Maximilian Dietz,us USA,"MF,DF",Górnik Zabrze,Górnik Zabrze,24-296,2002,5,212,42.0,14.7,2.4,3,68.0,1,2,4.0,9,2.4,5,5,0,0.0,-0.73,Matches
 114,Marko Dijakovic,at AUT,DF,Śląsk Wrocław,Śląsk Wrocław,24-259,2002,3,270,90.0,18.8,3.0,3,90.0,3,0,,11,1.33,2,4,-2,-0.67,-0.05,Matches
@@ -142,7 +142,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 141,Marcin Flis,pl POL,"DF,MF",Wisła Płock,Wisła Płock,32-295,1994,8,469,59.0,34.7,5.2,5,81.0,4,3,21.0,2,0.88,8,9,-1,-0.19,0.63,Matches
 142,Antoni Fojut,pl POL,GK,Pogoń Szczecin,Pogoń Szczecin,16-112,2010,0,0,,,0.0,0,,0,0,,2,,0,0,0,0.0,,Matches
 143,Mariusz Fornalczyk,pl POL,MF,Widzew Łódź,Widzew Łódź,23-321,2003,12,762,64.0,52.9,8.5,12,64.0,1,0,,0,0.92,11,9,2,0.24,0.37,Matches
-144,Shinnosuke Fukuda,jp JPN,DF,Legia Warsaw,Legia Warsaw,26-089,2000,3,39,13.0,2.7,0.4,0,,0,3,13.0,4,1.33,1,1,0,0.0,-0.84,Matches
+144,Shinnosuke Fukuda,jp JPN,DF,Legia Warszawa,Legia Warszawa,26-089,2000,3,39,13.0,2.7,0.4,0,,0,3,13.0,4,1.33,1,1,0,0.0,-0.84,Matches
 145,Borja Galán,es ESP,MF,Katowice,Katowice,33-220,1993,14,655,47.0,45.5,7.3,7,72.0,1,7,22.0,0,1.71,13,9,4,0.55,0.21,Matches
 146,Dion Gallapeni,xk KVX,"MF,FW",Wisła Płock,Wisła Płock,21-345,2004,14,941,67.0,69.7,10.5,10,83.0,7,4,28.0,1,0.86,12,18,-6,-0.57,0.09,Matches
 147,Mario García,es ESP,DF,Widzew Łódź,Widzew Łódź,23-061,2003,11,872,79.0,60.6,9.7,9,89.0,7,2,35.0,2,1.0,15,15,0,0.0,-0.16,Matches
@@ -171,7 +171,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 170,Florian Haxha,xk KVX,MF,Motor Lublin,Motor Lublin,24-240,2002,5,28,6.0,1.9,0.3,0,,0,5,6.0,11,1.0,0,1,-1,-3.21,-3.09,Matches
 171,Patrik Hellebrand,cz CZE,MF,Korona Kielce,Korona Kielce,27-200,1999,16,1412,88.0,98.1,15.7,16,88.0,12,0,,0,1.13,14,22,-8,-0.51,5.92,Matches
 172,Gustav Henriksson,se SWE,DF,Cracovia,Cracovia,28-302,1998,14,1099,79.0,76.3,12.2,13,83.0,8,1,26.0,2,0.86,15,19,-4,-0.33,-0.33,Matches
-173,Otto Hindrich,ro ROU,GK,Legia Warsaw,Legia Warsaw,24-119,2002,16,1440,90.0,100.0,16.0,16,90.0,16,0,,0,1.88,28,15,13,0.81,,Matches
+173,Otto Hindrich,ro ROU,GK,Legia Warszawa,Legia Warszawa,24-119,2002,16,1440,90.0,100.0,16.0,16,90.0,16,0,,0,1.88,28,15,13,0.81,,Matches
 174,Fabian Hiszpański,pl POL,MF,Wisła Płock,Wisła Płock,33-037,1993,12,361,30.0,26.7,4.0,1,71.0,0,11,26.0,3,1.08,5,10,-5,-1.25,-0.88,Matches
 175,Malthe Hojholt,dk DEN,MF,Górnik Zabrze,Górnik Zabrze,25-230,2001,9,668,74.0,46.4,7.4,7,90.0,7,2,19.0,1,1.78,11,8,3,0.4,-0.41,Matches
 176,Axel Holewiński,pl POL,GK,Pogoń Szczecin,Pogoń Szczecin,20-283,2006,0,0,,,0.0,0,,0,0,,2,,0,0,0,0.0,,Matches
@@ -191,7 +191,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 190,Hubert Janyszka,pl POL,MF,Lech Poznań,Lech Poznań,17-259,2009,1,33,33.0,2.4,0.4,0,,0,1,33.0,4,3.0,1,0,1,2.73,1.5,Matches
 191,Erik Janža,si SVN,DF,Górnik Zabrze,Górnik Zabrze,33-164,1993,12,968,81.0,67.2,10.8,11,87.0,9,1,13.0,1,2.25,17,10,7,0.65,0.08,Matches
 192,Arkadiusz Jędrych,pl POL,DF,Katowice,Katowice,34-189,1992,12,763,64.0,53.0,8.5,8,90.0,8,4,11.0,4,1.75,17,11,6,0.71,0.57,Matches
-193,Artur Jędrzejczyk,pl POL,MF,Legia Warsaw,Legia Warsaw,39-028,1987,1,1,1.0,0.1,0.0,1,1.0,0,0,,0,1.0,0,0,0,0.0,-0.81,Matches
+193,Artur Jędrzejczyk,pl POL,MF,Legia Warszawa,Legia Warszawa,39-028,1987,1,1,1.0,0.1,0.0,1,1.0,0,0,,0,1.0,0,0,0,0.0,-0.81,Matches
 194,Jakub Jendryka,pl POL,MF,Raków,Raków,20-012,2006,8,211,26.0,14.7,2.3,2,68.0,1,6,13.0,6,1.13,5,8,-3,-1.28,-0.99,Matches
 195,Jime,es ESP,"FW,MF",Wisła Płock,Wisła Płock,27-196,1999,6,355,59.0,26.3,3.9,6,59.0,0,0,,0,0.83,3,7,-4,-1.01,-0.56,Matches
 196,Erik Jirka,sk SVK,MF,Katowice,Katowice,29-074,1997,12,476,40.0,33.1,5.3,5,73.0,1,7,16.0,4,1.0,9,6,3,0.57,0.19,Matches
@@ -207,7 +207,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 206,Marcin Kamiński,pl POL,DF,Wisła Płock,Wisła Płock,34-321,1992,15,1350,90.0,100.0,15.0,15,90.0,15,0,,0,1.0,16,25,-9,-0.6,,Matches
 207,Wiktor Kania,pl POL,GK,Górnik Zabrze,Górnik Zabrze,17-136,2009,0,0,,,0.0,0,,0,0,,7,,0,0,0,0.0,,Matches
 208,Steve Kapuadi,cd COD,DF,Widzew Łódź,Widzew Łódź,28-216,1998,15,1319,88.0,91.6,14.7,15,88.0,14,0,,1,1.07,21,20,1,0.07,0.07,Matches
-209,Bartosz Kapustka,pl POL,MF,Legia Warsaw,Legia Warsaw,29-344,1996,15,1278,85.0,88.8,14.2,14,85.0,7,1,89.0,0,2.0,25,11,14,0.99,1.54,Matches
+209,Bartosz Kapustka,pl POL,MF,Legia Warszawa,Legia Warszawa,29-344,1996,15,1278,85.0,88.8,14.2,14,85.0,7,1,89.0,0,2.0,25,11,14,0.99,1.54,Matches
 210,Marin Karamarko,hr CRO,DF,Wisła Płock,Wisła Płock,28-232,1998,1,45,45.0,3.3,0.5,0,,0,1,45.0,2,0.0,0,0,0,0.0,0.62,Matches
 211,Kacper Karasek,pl POL,FW,Radomiak,Radomiak,24-257,2002,8,73,9.0,5.1,0.8,0,,0,8,9.0,7,1.0,0,1,-1,-1.23,-0.44,Matches
 212,Szymon Karasinski,pl POL,DF,Zagłębie Lubin,Zagłębie Lubin,22-252,2004,0,0,,,0.0,0,,0,0,,4,,0,0,0,0.0,,Matches
@@ -242,7 +242,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 241,Michalis Kosidis,gr GRE,FW,Zagłębie Lubin,Zagłębie Lubin,24-296,2002,9,308,34.0,21.4,3.4,2,57.0,0,7,28.0,2,1.67,6,4,2,0.58,0.66,Matches
 242,Pawel Kosmalski,pl POL,FW,Zagłębie Lubin,Zagłębie Lubin,20-239,2006,0,0,,,0.0,0,,0,0,,1,,0,0,0,0.0,,Matches
 243,Efthimis Koulouris,gr GRE,FW,Wieczysta,Wieczysta,30-271,1996,12,885,74.0,61.5,9.8,11,76.0,2,1,45.0,0,0.67,9,16,-7,-0.71,-0.06,Matches
-244,Samuel Kováčik,sk SVK,FW,Legia Warsaw,Legia Warsaw,19-188,2007,0,0,,,0.0,0,,0,0,,4,,0,0,0,0.0,,Matches
+244,Samuel Kováčik,sk SVK,FW,Legia Warszawa,Legia Warszawa,19-188,2007,0,0,,,0.0,0,,0,0,,4,,0,0,0,0.0,,Matches
 245,Mateusz Kowalczyk,pl POL,MF,Katowice,Katowice,22-230,2004,14,1043,75.0,72.4,11.6,13,79.0,3,1,21.0,1,1.71,20,15,5,0.43,-0.02,Matches
 246,Eryk Kozlowski,pl POL,MF,Jagiellonia,Jagiellonia,20-066,2006,8,396,50.0,29.3,4.4,6,66.0,0,2,2.0,7,1.88,6,9,-3,-0.68,-0.87,Matches
 247,Antoni Kozubal,pl POL,MF,Lech Poznań,Lech Poznań,22-106,2004,11,850,77.0,63.0,9.4,10,82.0,7,1,31.0,0,2.36,19,12,7,0.74,-1.42,Matches
@@ -254,7 +254,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 253,Jarosław Kubicki,pl POL,MF,Górnik Zabrze,Górnik Zabrze,31-117,1995,13,678,52.0,47.1,7.5,8,78.0,3,5,12.0,0,1.92,11,6,5,0.66,0.07,Matches
 254,Jakub Kucharski,pl POL,MF,Jagiellonia,Jagiellonia,18-029,2008,1,1,1.0,0.1,0.0,0,,0,1,1.0,2,3.0,0,0,0,0.0,0.07,Matches
 255,Maciej Kucharski,pl POL,FW,Piast Gliwice,Piast Gliwice,17-229,2009,3,16,5.0,1.1,0.2,0,,0,3,5.0,13,2.33,2,0,2,11.25,10.93,Matches
-256,Jan Kuchta,cz CZE,FW,Legia Warsaw,Legia Warsaw,29-328,1997,6,320,53.0,22.2,3.6,4,69.0,0,2,23.0,5,2.0,4,5,-1,-0.28,-1.41,Matches
+256,Jan Kuchta,cz CZE,FW,Legia Warszawa,Legia Warszawa,29-328,1997,6,320,53.0,22.2,3.6,4,69.0,0,2,23.0,5,2.0,4,5,-1,-0.28,-1.41,Matches
 257,Hleb Kučko,by BLR,MF,Wisła Płock,Wisła Płock,21-182,2005,5,52,10.0,3.9,0.6,0,,0,5,10.0,8,0.2,1,1,0,0.0,0.62,Matches
 258,Max Kuczynski,pl POL,DF,Jagiellonia,Jagiellonia,20-066,2006,0,0,,,0.0,0,,0,0,,2,,0,0,0,0.0,,Matches
 259,Patryk Kukulski,pl POL,GK,Motor Lublin,Motor Lublin,22-152,2004,0,0,,,0.0,0,,0,0,,4,,0,0,0,0.0,,Matches
@@ -315,7 +315,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 314,Víctor Meseguer,es ESP,MF,Wisła Kraków,Wisła Kraków,27-176,1999,6,74,12.0,5.1,0.8,0,,0,6,12.0,4,1.33,2,1,1,1.22,1.08,Matches
 315,Paskal Meyer,de GER,MF,Motor Lublin,Motor Lublin,21-160,2005,14,374,27.0,26.0,4.2,3,80.0,2,11,12.0,2,1.14,6,7,-1,-0.24,-0.07,Matches
 316,Damian Michalski,pl POL,DF,Zagłębie Lubin,Zagłębie Lubin,28-199,1998,14,649,46.0,45.1,7.2,5,86.0,4,9,24.0,1,1.64,8,11,-3,-0.42,-0.87,Matches
-317,Erych Mikanovič,by BLR,FW,Legia Warsaw,Legia Warsaw,19-041,2007,1,9,9.0,0.6,0.1,0,,0,1,9.0,3,3.0,0,0,0,0.0,-0.82,Matches
+317,Erych Mikanovič,by BLR,FW,Legia Warszawa,Legia Warszawa,19-041,2007,1,9,9.0,0.6,0.1,0,,0,1,9.0,3,3.0,0,0,0,0.0,-0.82,Matches
 318,Miki,es ESP,"MF,FW",Wieczysta,Wieczysta,30-074,1996,12,469,39.0,32.6,5.2,5,58.0,0,7,25.0,3,0.67,8,16,-8,-1.54,-1.26,Matches
 319,Michał Mikielewicz,pl POL,GK,Korona Kielce,Korona Kielce,18-067,2008,0,0,,,0.0,0,,0,0,,2,,0,0,0,0.0,,Matches
 320,Rafal Mikulec,pl POL,DF,Wisła Kraków,Wisła Kraków,29-151,1997,8,106,13.0,7.4,1.2,0,,0,8,13.0,6,1.63,3,0,3,2.55,2.55,Matches
@@ -371,7 +371,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 370,Marko Perović,me MNE,DF,Raków,Raków,20-272,2006,6,122,20.0,8.5,1.4,1,35.0,0,5,17.0,3,0.5,3,6,-3,-2.21,-1.94,Matches
 371,Alex Peskovic,sk SVK,GK,Pogoń Szczecin,Pogoń Szczecin,17-089,2009,0,0,,,0.0,0,,0,0,,7,,0,0,0,0.0,,Matches
 372,Kamil Pestka,pl POL,"MF,DF",Wieczysta,Wieczysta,28-102,1998,11,803,73.0,55.8,8.9,10,77.0,4,1,30.0,2,0.45,10,12,-2,-0.22,1.05,Matches
-373,Kamil Piątkowski,pl POL,DF,Legia Warsaw,Legia Warsaw,26-164,2000,15,1347,90.0,93.5,15.0,15,90.0,14,0,,1,1.8,25,14,11,0.73,-1.2,Matches
+373,Kamil Piątkowski,pl POL,DF,Legia Warszawa,Legia Warszawa,26-164,2000,15,1347,90.0,93.5,15.0,15,90.0,14,0,,1,1.8,25,14,11,0.73,-1.2,Matches
 374,Lucas Piazon,br BRA,"MF,FW",Wieczysta,Wieczysta,32-316,1994,15,1234,82.0,85.7,13.7,14,87.0,10,1,18.0,0,0.53,17,25,-8,-0.58,0.73,Matches
 375,Marcel Pięczek,pl POL,DF,Korona Kielce,Korona Kielce,25-356,2000,14,1173,84.0,81.5,13.0,14,84.0,9,0,,1,1.21,12,18,-6,-0.46,0.89,Matches
 376,Tomasz Pieńko,pl POL,"MF,FW",Raków,Raków,22-331,2004,14,991,71.0,68.8,11.0,13,74.0,3,1,31.0,2,1.07,17,17,0,0.0,1.4,Matches
@@ -391,17 +391,17 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 390,Nik Prelec,si SVN,FW,Jagiellonia,Jagiellonia,25-175,2001,14,1007,72.0,74.6,11.2,11,83.0,4,3,32.0,0,1.71,18,16,2,0.18,0.97,Matches
 391,Jurica Pršir,hr CRO,MF,Wisła Płock,Wisła Płock,26-187,2000,12,616,51.0,45.6,6.8,7,69.0,1,5,26.0,1,1.17,5,8,-3,-0.44,0.3,Matches
 392,Mateusz Pruchniewski,pl POL,GK,Lech Poznań,Lech Poznań,19-290,2007,0,0,,,0.0,0,,0,0,,12,,0,0,0,0.0,,Matches
-393,Filip Przybyłko,pl POL,MF,Legia Warsaw,Legia Warsaw,18-120,2008,0,0,,,0.0,0,,0,0,,3,,0,0,0,0.0,,Matches
+393,Filip Przybyłko,pl POL,MF,Legia Warszawa,Legia Warszawa,18-120,2008,0,0,,,0.0,0,,0,0,,3,,0,0,0,0.0,,Matches
 394,Petar Pusic,ch SUI,MF,Wieczysta,Wieczysta,27-311,1999,13,395,30.0,27.4,4.4,4,56.0,0,9,19.0,3,0.85,6,9,-3,-0.68,0.01,Matches
 395,Oliwier Pławiński,pl POL,MF,Wisła Kraków,Wisła Kraków,17-305,2009,2,9,5.0,0.6,0.1,0,,0,2,5.0,7,0.0,0,0,0,0.0,-0.19,Matches
 396,Bogdan Racovitan,ro ROU,DF,Raków,Raków,26-179,2000,15,1350,90.0,93.8,15.0,15,90.0,15,0,,1,1.0,26,30,-4,-0.27,2.73,Matches
 397,Adam Radwański,pl POL,MF,Wisła Płock,Wisła Płock,28-236,1998,10,880,88.0,65.2,9.8,10,88.0,7,0,,2,0.8,11,18,-7,-0.72,-0.33,Matches
-398,Mileta Rajovic,dk DEN,FW,Legia Warsaw,Legia Warsaw,27-138,1999,6,218,36.0,15.1,2.4,2,79.0,1,4,15.0,0,2.0,3,3,0,0.0,-0.96,Matches
+398,Mileta Rajovic,dk DEN,FW,Legia Warszawa,Legia Warszawa,27-138,1999,6,218,36.0,15.1,2.4,2,79.0,1,4,15.0,0,2.0,3,3,0,0.0,-0.96,Matches
 399,Michał Rakoczy,pl POL,"FW,MF",Górnik Zabrze,Górnik Zabrze,24-247,2002,0,0,,,0.0,0,,0,0,,2,,0,0,0,0.0,,Matches
 400,Dimitris Rallis,gr GRE,FW,Jagiellonia,Jagiellonia,21-251,2005,6,124,21.0,9.2,1.4,1,58.0,0,5,13.0,4,2.0,3,2,1,0.73,0.87,Matches
 401,Damian Rasak,pl POL,MF,Katowice,Katowice,30-297,1996,0,0,,,0.0,0,,0,0,,6,,0,0,0,0.0,,Matches
 402,Henrich Ravas,sk SVK,GK,Cracovia,Cracovia,29-108,1997,0,0,,,0.0,0,,0,0,,7,,0,0,0,0.0,,Matches
-403,Arkadiusz Reca,pl POL,DF,Legia Warsaw,Legia Warsaw,31-168,1995,12,274,23.0,19.0,3.0,1,78.0,0,11,18.0,4,2.17,6,1,5,1.64,1.02,Matches
+403,Arkadiusz Reca,pl POL,DF,Legia Warszawa,Legia Warszawa,31-168,1995,12,274,23.0,19.0,3.0,1,78.0,0,11,18.0,4,2.17,6,1,5,1.64,1.02,Matches
 404,Marcel Reguła,pl POL,"MF,FW",Zagłębie Lubin,Zagłębie Lubin,20-037,2006,14,1233,88.0,85.6,13.7,14,88.0,10,0,,0,1.64,18,15,3,0.22,1.09,Matches
 405,Martin Remacle,be BEL,MF,Korona Kielce,Korona Kielce,29-200,1997,15,893,60.0,62.0,9.9,10,72.0,1,5,35.0,1,1.0,8,12,-4,-0.4,0.58,Matches
 406,Hubert Renka,pl POL,GK,Pogoń Szczecin,Pogoń Szczecin,17-142,2009,0,0,,,0.0,0,,0,0,,1,,0,0,0,0.0,,Matches
@@ -433,7 +433,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 432,Lisandro Semedo,cv CPV,"FW,MF",Wieczysta,Wieczysta,30-265,1996,16,1062,66.0,73.8,11.8,12,78.0,3,4,33.0,0,0.69,14,18,-4,-0.34,1.33,Matches
 433,Ksawery Semik,pl POL,MF,Górnik Zabrze,Górnik Zabrze,18-094,2008,2,32,16.0,2.2,0.4,0,,0,2,16.0,3,1.5,0,1,-1,-2.81,-3.52,Matches
 434,Guilherme Serrão,pt POR,DF,Jagiellonia,Jagiellonia,23-079,2003,11,880,80.0,65.2,9.8,9,90.0,9,2,35.0,4,1.91,16,14,2,0.2,0.78,Matches
-435,Michal Ševčík,cz CZE,"MF,FW",Legia Warsaw,Legia Warsaw,24-111,2002,13,725,56.0,50.3,8.1,11,64.0,0,2,10.0,3,1.77,13,6,7,0.87,0.11,Matches
+435,Michal Ševčík,cz CZE,"MF,FW",Legia Warszawa,Legia Warszawa,24-111,2002,13,725,56.0,50.3,8.1,11,64.0,0,2,10.0,3,1.77,13,6,7,0.87,0.11,Matches
 436,Eniss Shabani,al ALB,MF,Śląsk Wrocław,Śląsk Wrocław,23-187,2003,14,704,50.0,48.9,7.8,8,69.0,1,6,26.0,1,0.71,10,11,-1,-0.13,0.97,Matches
 437,Juljan Shehu,al ALB,MF,Widzew Łódź,Widzew Łódź,28-087,1998,12,903,75.0,62.7,10.0,10,84.0,6,2,32.0,0,1.17,15,12,3,0.3,0.63,Matches
 438,Ilya Shkurin,by BLR,FW,Katowice,Katowice,27-107,1999,16,1344,84.0,93.3,14.9,16,84.0,10,0,,0,1.5,23,20,3,0.2,-3.55,Matches
@@ -451,7 +451,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 450,Maksymilian Stangret,pl POL,FW,Śląsk Wrocław,Śląsk Wrocław,21-231,2005,1,1,1.0,0.1,0.0,0,,0,1,1.0,1,0.0,0,0,0,0.0,0.63,Matches
 451,Jakub Stępak,pl POL,GK,Wisła Kraków,Wisła Kraków,20-257,2006,0,0,,,0.0,0,,0,0,,1,,0,0,0,0.0,,Matches
 452,Mariusz Stępiński,pl POL,FW,Korona Kielce,Korona Kielce,31-204,1995,16,1107,69.0,76.9,12.3,14,74.0,3,2,37.0,0,1.13,12,16,-4,-0.33,1.3,Matches
-453,Franciszek Stepniewski,pl POL,MF,Legia Warsaw,Legia Warsaw,16-331,2010,1,45,45.0,3.1,0.5,1,45.0,0,0,,2,0.0,0,1,-1,-2.0,-2.9,Matches
+453,Franciszek Stepniewski,pl POL,MF,Legia Warszawa,Legia Warszawa,16-331,2010,1,45,45.0,3.1,0.5,1,45.0,0,0,,2,0.0,0,1,-1,-2.0,-2.9,Matches
 454,Dušan Stojinovič,si SVN,DF,Jagiellonia,Jagiellonia,26-098,2000,5,428,86.0,31.7,4.8,5,86.0,4,0,,3,1.8,7,5,2,0.42,0.71,Matches
 455,Rafał Strączek,pl POL,GK,Katowice,Katowice,27-293,1999,0,0,,,0.0,0,,0,0,,2,,0,0,0,0.0,,Matches
 456,Karol Struski,pl POL,MF,Raków,Raków,25-318,2001,11,612,56.0,42.5,6.8,6,75.0,2,5,33.0,4,1.09,12,13,-1,-0.15,0.51,Matches
@@ -464,12 +464,12 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 463,Levente Szabo,hu HUN,FW,Zagłębie Lubin,Zagłębie Lubin,27-179,1999,5,249,50.0,17.3,2.8,3,61.0,0,2,34.0,2,1.8,5,3,2,0.72,0.8,Matches
 464,Dominik Szala,pl POL,DF,Śląsk Wrocław,Śląsk Wrocław,20-220,2006,6,459,77.0,31.9,5.1,5,90.0,5,1,9.0,10,1.33,5,8,-3,-0.59,0.05,Matches
 465,Attila Szalai,hu HUN,DF,Pogoń Szczecin,Pogoń Szczecin,28-316,1998,14,927,66.0,68.7,10.3,10,89.0,9,4,10.0,1,1.86,16,12,4,0.39,-0.25,Matches
-466,Mateusz Szczepaniak,pl POL,"MF,FW",Legia Warsaw,Legia Warsaw,19-331,2007,7,353,50.0,24.5,3.9,5,55.0,0,2,38.0,2,1.71,7,6,1,0.25,-0.74,Matches
+466,Mateusz Szczepaniak,pl POL,"MF,FW",Legia Warszawa,Legia Warszawa,19-331,2007,7,353,50.0,24.5,3.9,5,55.0,0,2,38.0,2,1.71,7,6,1,0.25,-0.74,Matches
 467,Kryspin Szczesniak,pl POL,DF,Radomiak,Radomiak,25-328,2001,10,900,90.0,62.5,10.0,10,90.0,10,0,,2,0.8,9,23,-14,-1.4,-1.57,Matches
 468,Kajetan Szmyt,pl POL,"MF,FW",Jagiellonia,Jagiellonia,24-187,2002,15,1065,71.0,78.9,11.8,12,81.0,5,3,32.0,0,1.6,14,19,-5,-0.42,-1.69,Matches
 469,Michał Szromnik,pl POL,GK,Śląsk Wrocław,Śląsk Wrocław,33-273,1993,1,90,90.0,6.3,1.0,1,90.0,1,0,,15,0.0,1,2,-1,-1.0,-0.4,Matches
 470,Kacper Szymanek,pl POL,MF,Motor Lublin,Motor Lublin,21-296,2005,0,0,,,0.0,0,,0,0,,4,,0,0,0,0.0,,Matches
-471,Damian Szymański,pl POL,MF,Legia Warsaw,Legia Warsaw,31-169,1995,13,575,44.0,39.9,6.4,7,74.0,2,6,9.0,3,1.77,12,7,5,0.78,-0.05,Matches
+471,Damian Szymański,pl POL,MF,Legia Warszawa,Legia Warszawa,31-169,1995,13,575,44.0,39.9,6.4,7,74.0,2,6,9.0,3,1.77,12,7,5,0.78,-0.05,Matches
 472,Filip Szymczak,pl POL,FW,Zagłębie Lubin,Zagłębie Lubin,24-210,2002,14,612,44.0,42.5,6.8,8,60.0,0,6,22.0,2,1.57,4,8,-4,-0.59,-1.13,Matches
 473,Wojciech Szymczak,pl POL,FW,Lech Poznań,Lech Poznań,18-331,2008,3,43,14.0,3.2,0.5,0,,0,3,14.0,3,2.0,1,1,0,0.0,-1.31,Matches
 474,Dawid Szymonowicz,pl POL,"DF,MF",Wieczysta,Wieczysta,31-148,1995,0,0,,,0.0,0,,0,0,,2,,0,0,0,0.0,,Matches
@@ -488,14 +488,14 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 487,Fredrik Ulvestad,no NOR,MF,Pogoń Szczecin,Pogoń Szczecin,34-168,1992,5,268,54.0,19.9,3.0,2,90.0,2,3,29.0,0,1.6,6,4,2,0.67,0.26,Matches
 488,Kacper Urbanski,pl POL,MF,Górnik Zabrze,Górnik Zabrze,22-086,2004,16,1219,76.0,84.7,13.5,14,85.0,6,2,18.0,0,2.13,23,14,9,0.66,0.26,Matches
 489,Maciej Urbański,pl POL,DF,Zagłębie Lubin,Zagłębie Lubin,19-192,2007,0,0,,,0.0,0,,0,0,,9,,0,0,0,0.0,,Matches
-490,Wojciech Urbanski,pl POL,MF,Legia Warsaw,Legia Warsaw,21-324,2005,14,979,70.0,68.0,10.9,11,82.0,7,3,26.0,1,1.71,15,11,4,0.37,-1.39,Matches
+490,Wojciech Urbanski,pl POL,MF,Legia Warszawa,Legia Warszawa,21-324,2005,14,979,70.0,68.0,10.9,11,82.0,7,3,26.0,1,1.71,15,11,4,0.37,-1.39,Matches
 491,Alan Uryga,pl POL,DF,Wisła Kraków,Wisła Kraków,32-286,1994,16,1440,90.0,100.0,16.0,16,90.0,16,0,,0,1.63,23,20,3,0.19,,Matches
 492,Hugo Vallejo,es ESP,MF,Piast Gliwice,Piast Gliwice,26-290,2000,16,1340,84.0,93.1,14.9,15,88.0,11,1,24.0,0,1.75,26,21,5,0.34,-1.46,Matches
 493,Ioan Vermeșan,ro ROU,FW,Widzew Łódź,Widzew Łódź,20-045,2006,5,143,29.0,9.9,1.6,0,,0,5,29.0,4,1.4,2,1,1,0.63,0.63,Matches
-494,Rúben Vinagre,pt POR,MF,Legia Warsaw,Legia Warsaw,27-237,1999,13,958,74.0,66.5,10.6,11,81.0,6,2,34.0,1,1.92,21,10,11,1.03,0.66,Matches
+494,Rúben Vinagre,pt POR,MF,Legia Warszawa,Legia Warszawa,27-237,1999,13,958,74.0,66.5,10.6,11,81.0,6,2,34.0,1,1.92,21,10,11,1.03,0.66,Matches
 495,Ricardo Visus,es ESP,DF,Widzew Łódź,Widzew Łódź,25-222,2001,8,485,61.0,33.7,5.4,6,80.0,4,2,3.0,8,1.25,6,8,-2,-0.37,-0.65,Matches
 496,Bernardo Vital,pt POR,DF,Jagiellonia,Jagiellonia,25-338,2000,10,897,90.0,66.4,10.0,10,90.0,9,0,,5,1.2,11,16,-5,-0.5,-1.3,Matches
-497,Bohdan Viunnyk,ua UKR,MF,Legia Warsaw,Legia Warsaw,24-195,2002,6,197,33.0,13.7,2.2,1,72.0,0,5,25.0,3,1.0,3,5,-2,-0.91,-2.0,Matches
+497,Bohdan Viunnyk,ua UKR,MF,Legia Warszawa,Legia Warszawa,24-195,2002,6,197,33.0,13.7,2.2,1,72.0,0,5,25.0,3,1.0,3,5,-2,-0.91,-2.0,Matches
 498,Matúš Vojtko,sk SVK,"DF,MF",Wieczysta,Wieczysta,26-058,2000,13,673,52.0,46.7,7.5,7,78.0,4,6,21.0,2,0.54,10,18,-8,-1.07,-0.72,Matches
 499,Szymon Wadas,pl POL,GK,Wisła Płock,Wisła Płock,19-269,2007,0,0,,,0.0,0,,0,0,,1,,0,0,0,0.0,,Matches
 500,Linus Wahlqvist,se SWE,DF,Pogoń Szczecin,Pogoń Szczecin,30-021,1996,4,284,71.0,21.0,3.2,4,71.0,2,0,,0,1.75,6,4,2,0.63,0.21,Matches
@@ -515,7 +515,7 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 514,Rafał Wolski,pl POL,MF,Radomiak,Radomiak,34-022,1992,14,919,66.0,63.8,10.2,11,77.0,4,3,24.0,1,0.86,9,22,-13,-1.27,-1.27,Matches
 515,Arkadiusz Woźniak,pl POL,FW,Zagłębie Lubin,Zagłębie Lubin,36-184,1990,2,76,38.0,5.3,0.8,1,68.0,0,1,8.0,10,1.33,1,3,-2,-2.37,-2.57,Matches
 516,Cezary Wołowiec,pl POL,GK,Radomiak,Radomiak,18-190,2008,0,0,,,0.0,0,,0,0,,1,,0,0,0,0.0,,Matches
-517,Paweł Wszołek,pl POL,MF,Legia Warsaw,Legia Warsaw,34-216,1992,15,1170,78.0,81.3,13.0,15,78.0,5,0,,0,1.8,24,9,15,1.15,1.82,Matches
+517,Paweł Wszołek,pl POL,MF,Legia Warszawa,Legia Warszawa,34-216,1992,15,1170,78.0,81.3,13.0,15,78.0,5,0,,0,1.8,24,9,15,1.15,1.82,Matches
 518,Roman Yakuba,ua UKR,DF,Zagłębie Lubin,Zagłębie Lubin,25-223,2001,12,945,79.0,65.6,10.5,10,86.0,9,2,45.0,0,1.42,13,13,0,0.0,-0.18,Matches
 519,Terry Yegbe,gh GHA,DF,Lech Poznań,Lech Poznań,25-311,2001,9,718,80.0,53.2,8.0,7,85.0,6,2,61.0,6,2.22,17,10,7,0.88,-0.83,Matches
 520,Elie Youan,fr FRA,MF,Wisła Kraków,Wisła Kraków,27-239,1999,12,449,37.0,31.2,5.0,5,63.0,0,7,19.0,1,1.67,7,6,1,0.2,0.02,Matches
@@ -526,8 +526,8 @@ Rk,Player,Nation,Pos,Squad,Klub,Age,Born,Playing_Time_MP,Playing_Time_Min,Playin
 525,Zachary Zalewski,pl POL,MF,Jagiellonia,Jagiellonia,17-333,2009,1,12,12.0,0.9,0.1,0,,0,1,12.0,4,0.0,0,0,0,0.0,0.07,Matches
 526,Nils Zätterström,se SWE,DF,Raków,Raków,21-248,2005,2,2,1.0,0.1,0.0,0,,0,2,1.0,8,1.5,0,1,-1,-45.0,-44.62,Matches
 527,Jakub Zawadzki,pl POL,DF,Pogoń Szczecin,Pogoń Szczecin,18-071,2008,0,0,,,0.0,0,,0,0,,1,,0,0,0,0.0,,Matches
-528,Jakub Żewłakow,pl POL,MF,Legia Warsaw,Legia Warsaw,20-000,2006,10,299,30.0,20.8,3.3,1,60.0,0,9,27.0,0,2.6,9,1,8,2.41,2.01,Matches
-529,Łukasz Zjawiński,pl POL,FW,Legia Warsaw,Legia Warsaw,25-144,2001,15,1127,75.0,78.3,12.5,13,83.0,6,2,27.0,0,1.88,23,10,13,1.04,1.04,Matches
+528,Jakub Żewłakow,pl POL,MF,Legia Warszawa,Legia Warszawa,20-000,2006,10,299,30.0,20.8,3.3,1,60.0,0,9,27.0,0,2.6,9,1,8,2.41,2.01,Matches
+529,Łukasz Zjawiński,pl POL,FW,Legia Warszawa,Legia Warszawa,25-144,2001,15,1127,75.0,78.3,12.5,13,83.0,6,2,27.0,0,1.88,23,10,13,1.04,1.04,Matches
 530,Ondřej Zmrzlý,cz CZE,DF,Górnik Zabrze,Górnik Zabrze,27-224,1999,15,931,62.0,64.7,10.3,10,89.0,9,5,9.0,1,2.27,16,10,6,0.58,-0.13,Matches
 531,Wiktor Żołneczko,pl POL,GK,Raków,Raków,17-217,2009,1,90,90.0,6.3,1.0,1,90.0,1,0,,7,0.0,1,2,-1,-1.0,-0.6,Matches
 532,Adam Zreľák,sk SVK,"FW,MF",Katowice,Katowice,32-211,1994,6,99,17.0,6.9,1.1,0,,0,6,17.0,2,1.0,3,1,2,1.82,1.48,Matches

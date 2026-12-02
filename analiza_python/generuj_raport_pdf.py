@@ -1,4 +1,4 @@
-"""Generuje raport wykonawczy PDF (raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf).
+"""Generuje raport wykonawczy PDF (raport/Widzew_Lodz_Raport_Analityczny_2026_27.pdf).
 
 Uruchomienie:  python analiza_python/generuj_raport_pdf.py
 Kolejność: model_statystyczny.py, wykresy.py, generuj_analize.py, generuj_raport_pdf.py.
@@ -30,7 +30,7 @@ METRYKI_BENCHMARK = ROOT / "data_clean" / "metryki_benchmark.json"
 LICZBA_STRON = 4
 LICZBA_W_TABELI = 6
 WYKRESY = ROOT / "wykresy"
-RAPORT = ROOT / "raport" / "Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf"
+RAPORT = ROOT / "raport" / "Widzew_Lodz_Raport_Analityczny_2026_27.pdf"
 SEZON = "2026/27"
 
 CSS = """

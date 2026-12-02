@@ -61,6 +61,8 @@ METRYKI_DRUZYNOWE = {
     "kartki": ("Kartki na mecz", -1),
     "wiek": ("Średni wiek zespołu (lata)", 0),
 }
+# Ręczne przesunięcia etykiet (dx, dy w jednostkach danych; oś Y jest odwrócona, więc dodatnie dy to w dół)
+ETYKIETY_RECZNE = {"Piast Gliwice": (-0.85, 0.65)}
 STOPKA = ("Źródło: FBref / Sports Reference (statystyki ligowe, sezon 2026/27). Użytek niekomercyjny, edukacyjny.\n"
           "Projekt niezależny, niezwiązany z klubem. Dane publiczne, bez xG (FBref nie udostępnia xG dla Ekstraklasy).")
 
@@ -234,9 +236,20 @@ def kwadrant(d, xkol, ykol, xlab, ylab, tytul, podtytul, rogi, plik, jednostka_x
     ax.set_ylabel(ylab)
     ax.grid(axis="x", visible=True)
     ax.margins(x=0.08, y=0.1)
-    teksty = [ax.text(r[xkol], r[ykol], r["klub"], fontsize=8,
-                      color=w.CZERWIEN if r["klub"] == KLUB_WIDZEW else w.GRAFIT,
-                      fontweight="bold" if r["klub"] == KLUB_WIDZEW else "normal") for _, r in d.iterrows()]
+    # Etykiety ustawiane ręcznie (przesunięcie w jednostkach danych), gdy automatyczne rozmieszczenie
+    # nakłada napis na sąsiedni punkt; pozostałe układa adjust_text
+    reczne = {nazwa: przesuniecie for nazwa, przesuniecie in ETYKIETY_RECZNE.items() if nazwa in set(d["klub"])}
+    teksty = []
+    for _, r in d.iterrows():
+        styl = {"fontsize": 8, "color": w.CZERWIEN if r["klub"] == KLUB_WIDZEW else w.GRAFIT,
+                "fontweight": "bold" if r["klub"] == KLUB_WIDZEW else "normal"}
+        if r["klub"] in reczne:
+            dx, dy = reczne[r["klub"]]
+            ax.annotate(r["klub"], (r[xkol], r[ykol]), (r[xkol] + dx, r[ykol] + dy), va="center", ha="left",
+                        arrowprops={"arrowstyle": "-", "color": w.SZARY, "lw": 0.5, "shrinkA": 2, "shrinkB": 4}, **styl)
+        else:
+            teksty.append(ax.text(r[xkol], r[ykol], r["klub"], **styl))
+    # Wszystkie punkty (także z etykietą ręczną) pozostają przeszkodami dla etykiet automatycznych
     adjust_text(teksty, x=list(d[xkol]), y=list(d[ykol]), ax=ax, expand=(1.4, 1.7),
                 arrowprops={"arrowstyle": "-", "color": w.SZARY, "lw": 0.5})
     for (px, py, ha, va), tekst in zip(((0.99, 0.985, "right", "top"), (0.01, 0.985, "left", "top"),

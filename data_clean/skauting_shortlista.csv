@@ -1,7 +1,7 @@
 Miejsce,Zawodnik,Klub,Pozycja,Wiek,Minuty,Gole_bez_karnych,Asysty,Gole_bez_karnych_na_90,Asysty_na_90,Strzaly_na_90,Celne_na_90,Celnosc_proc,Konwersja_proc,Wynik,Do_25_lat
 1,Mikael Ishak,Lech Poznań,FW,33,466,3,3,0.579,0.579,4.249,1.738,40.909,13.636,90.607,False
 2,Mohamed Lamine Diaby,Raków,FW,25,457,2,1,0.394,0.197,5.317,2.166,40.741,7.407,82.786,True
-3,Rafał Adamski,Legia Warsaw,"FW,MF",25,665,4,1,0.541,0.135,2.977,1.624,54.545,18.182,81.357,True
+3,Rafał Adamski,Legia Warszawa,"FW,MF",25,665,4,1,0.541,0.135,2.977,1.624,54.545,18.182,81.357,True
 4,Yannick Agnero,Lech Poznań,FW,23,792,5,0,0.568,0.0,3.636,1.705,46.875,15.625,78.5,True
 5,Andreas Katsantonis,Piast Gliwice,"FW,MF",26,473,3,1,0.571,0.19,2.474,1.332,53.846,23.077,78.5,False
 6,Pablo Rodríguez,Lech Poznań,"MF,FW",25,898,6,7,0.601,0.702,3.307,1.002,30.303,18.182,78.375,True

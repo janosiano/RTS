@@ -95,6 +95,7 @@ def wyczysc_tabele(df, tabela):
     """Zwraca (dane_czyste, sumy_druzynowe, statystyki) dla jednej tabeli."""
     df = splaszcz_naglowki(df.copy())
     df = usun_powtorzone_naglowki(df)
+    df = kluby.spolszcz(df)
     wiersze_przed = len(df)
     df, sumy = wyodrebnij_sumy(df, tabela)
     df = konwertuj_liczby(df)

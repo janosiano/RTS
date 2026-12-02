@@ -2,7 +2,7 @@
 
 Niezależny projekt analityczny (portfolio, użytek niekomercyjny i edukacyjny) o formie RTS Widzew Łódź w Ekstraklasie 2026/27. Pełny pipeline w Pythonie: pobranie statystyk meczowych, czyszczenie danych, benchmark całej Ekstraklasy, kontrola siły rywala, model oczekiwanych punktów na podstawie xG i xGA, symulacja Monte Carlo, prototyp narzędzia skautingowego, wykresy, analiza tekstowa i 4-stronicowy raport PDF. Projekt nie jest związany z klubem.
 
-**Raport wykonawczy (PDF):** [raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf](raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf)
+**Raport wykonawczy (PDF):** [raport/Widzew_Lodz_Raport_Analityczny_2026_27.pdf](raport/Widzew_Lodz_Raport_Analityczny_2026_27.pdf)
 **Pełna analiza i hipotezy do weryfikacji:** [analiza_wynikow.md](analiza_wynikow.md)
 
 ## Najważniejsze wyniki
@@ -119,7 +119,7 @@ python analiza_python/model_statystyczny.py   # metryki do data_clean/metryki_po
 python analiza_python/benchmark_i_skauting.py # benchmark ligowy, shortlista, wykresy 11-14
 python analiza_python/wykresy.py              # wykresy do wykresy/
 python analiza_python/generuj_analize.py      # analiza_wynikow.md i tabela w README
-python analiza_python/generuj_raport_pdf.py   # raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf
+python analiza_python/generuj_raport_pdf.py   # raport/Widzew_Lodz_Raport_Analityczny_2026_27.pdf
 ```
 
 Odświeżenie danych:

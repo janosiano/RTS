@@ -8,12 +8,17 @@ z terminarza Widzewa, bo po niej łączone są dane (siła rywala). Kluby spoza 
 import re
 import unicodedata
 
+import pandas as pd
+
 # Przedrostki form prawnych i sportowych pomijane przy porównywaniu nazw
 PRZEDROSTKI = {"gks", "ks", "mks", "rks", "kks", "fc", "sa", "mfk", "tks"}
 # Ręczne wyjątki: klucz znormalizowanej nazwy z tabeli ligowej -> klucz nazwy w terminarzu
 ALIASY = {
     "legia warszawa": "legia warsaw",
 }
+# Polskie nazwy wyświetlane zamiast angielskich wariantów z FBref
+NAZWY_POLSKIE = {"Legia Warsaw": "Legia Warszawa"}
+_WZORZEC_NAZW = re.compile("|".join(r"\b" + re.escape(n) + r"\b" for n in NAZWY_POLSKIE))
 _ZAMIANA_ZNAKOW = str.maketrans({"ł": "l", "Ł": "l", "ø": "o"})
 
 
@@ -54,3 +59,12 @@ def dopasuj(nazwy_ligi, nazwy_terminarza):
 def niedopasowane(nazwy_kanoniczne, nazwy_terminarza):
     """Nazwy z terminarza, które nie wystąpiły w tabeli ligowej po mapowaniu."""
     return sorted(set(nazwy_terminarza) - set(nazwy_kanoniczne))
+
+
+def spolszcz(df):
+    """Zastępuje angielskie nazwy klubów polskimi w kolumnach tekstowych (także w wariancie 'vs ...')."""
+    for kolumna in df.columns:
+        if pd.api.types.is_object_dtype(df[kolumna]) or pd.api.types.is_string_dtype(df[kolumna]):
+            df[kolumna] = df[kolumna].map(
+                lambda x: _WZORZEC_NAZW.sub(lambda m: NAZWY_POLSKIE[m.group(0)], x) if isinstance(x, str) else x)
+    return df

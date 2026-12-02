@@ -37,7 +37,7 @@ DPI = 300
 
 SKROTY = {
     "Motor Lublin": "MOT", "Wisła Płock": "WPŁ", "Jagiellonia": "JAG", "Korona Kielce": "KOR",
-    "Śląsk Wrocław": "ŚLĄ", "Lech Poznań": "LEC", "Radomiak": "RAD", "Legia Warsaw": "LEG",
+    "Śląsk Wrocław": "ŚLĄ", "Lech Poznań": "LEC", "Radomiak": "RAD", "Legia Warszawa": "LEG",
     "Wieczysta": "WIE", "Piast Gliwice": "PIA", "Wisła Kraków": "WKR", "Górnik Zabrze": "GÓR",
     "Katowice": "GKS", "Pogoń Szczecin": "POG", "Raków": "RAK", "Zagłębie Lubin": "ZAG",
 }
