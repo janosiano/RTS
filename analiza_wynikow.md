@@ -1,43 +1,34 @@
-# Analiza wyników Widzewa Łódź (16 kolejek, stan na 2026-12-02)
+# Analiza wyników Widzewa Łódź (16. kolejka, ostatni mecz 2026-11-28)
 
-Bilans: 3 W, 8 D, 5 L, 17 punktów, bramki 23:22. Dane: FBref (statystyki meczowe, bez minut goli) oraz xG i xGA wpisane ręcznie z zewnętrznego serwisu (`data_manual/widzew_xg.csv`).
+Bilans (W–R–P): 3–8–5, 17 punktów, bramki 23:22. Źródła: FBref / Sports Reference (statystyki meczowe, bez minut goli) oraz xG i xGA wprowadzone ręcznie z zewnętrznego modelu statystycznego (`data_manual/widzew_xg.csv`). Użytek niekomercyjny, edukacyjny. Wszystkie liczby w tekście są generowane z pliku `data_clean/metryki_podsumowanie.json`.
 
-## Co jest nie tak
-1. **Remisy i mecze o jedną bramkę.** 8 remisów, 12 z 16 meczów rozstrzygniętych różnicą najwyżej 1 gola. Z bilansu bramek (model Poissona) wynika ok. 23 punkty zamiast 17, a z xG ok. 21 (patrz niżej). Po 8 punktów w pierwszych i 9 w ostatnich 8 meczach, więc w samych punktach nie ma wyraźnego trendu.
-2. **Gole samobójcze.** Widzew: 3 (Motor 2:2, Śląsk 3:3, Piast 1:2). Rywale: 2 (Legia 1:1, Wieczysta 2:2). Bez nich ok. 20 punktów.
-3. **Ustawienie 4-1-4-1.** 9 meczów, 7 punktów (0,78/mecz), bilans 12:15. Inne ustawienia: 7 meczów, 10 punktów (1,43/mecz), bilans 11:7. Mała próba.
-4. **Posiadanie piłki nie przekłada się na wyniki.** Przy posiadaniu >= 50% 10 meczów: 1 W, 6 D, 3 L, w tym dwa remisy 0:0. Jedyna wygrana z Zagłębiem Lubin (2:0, 51%). Przy posiadaniu poniżej 50% 6 meczów: 2 W, 2 D, 2 L.
-5. **Atak oparty na Świderskim** (5 z 21 goli zawodników). Kornvig: 20 strzałów, 3 celne, 0 goli. Biuk: 14 strzałów, 0 celnych.
-6. **Dyscyplina.** 40 żółtych (rywale 28), 2 czerwone (Śląsk, Raków).
-7. **Obrona oddaje dużo dobrych szans** (xGA 27,2 przy 22 straconych golach, szczegóły niżej).
+## Kluczowe obserwacje
+1. **Punkty a jakość szans.** Zdobyte 17 pkt wobec 20,70 oczekiwanych z xG i xGA (różnica −3,70). W symulacji Monte Carlo (10 000 przebiegów, stałe ziarno) mediana wynosi 21,00 pkt, a przedział 5–95% obejmuje 13–29 pkt. Prawdopodobieństwo wyniku nie wyższego niż rzeczywisty wynosi 25,58%, więc rzeczywisty wynik mieści się w typowym rozrzucie dla tej jakości szans. Z samego bilansu bramek (model sezonowy) wynika 22,66 pkt.
+2. **Remisy i mecze o jedną bramkę.** 8 remisów, 12 z 16 meczów rozstrzygniętych różnicą najwyżej jednej bramki. Punkty w pierwszych 8 meczach: 8, w kolejnych: 9.
+3. **Bilans xG.** xG 23,76 (1,49 na mecz), xGA 27,18 (1,70 na mecz), różnica −3,42. Dodatni bilans w 9 meczach, ujemny w 7; najgorszy mecz: Raków (kolejka 15, xG 0,60, xGA 3,61, różnica −3,01). Średnio xG wynosi 1,82 w meczach wygranych, 1,40 w remisach i 1,42 w porażkach.
+4. **Skuteczność i wynik obrony względem xG.** Zawodnicy z pola strzelili 21 goli przy xG 23,76 (−2,76); 2 z 23 bramek zespołu to gole samobójcze rywali. Stracone bramki względem xGA: −5,18. Skuteczność interwencji bramkarza: 70,67% wobec 64,06% u rywali, czyste konta: 6 wobec 3.
+5. **Dynamika formy.** Do 10. kolejki (10 meczów) bilans xG wynosił +2,32 (+0,23 na mecz), w kolejnych 6 meczach −5,74 (−0,96 na mecz); xGA na mecz wzrosło z 1,43 do 2,15. Średnia krocząca z 5 meczów osiągnęła maksimum +0,55 w 5. kolejce i minimum −1,17 w 15. kolejce; ostatnie okno: xG 1,33, xGA 2,07. Podział po 10. kolejce wybrano po obejrzeniu danych (test Manna-Whitneya dla bilansu xG: p = 0,06, wartość opisowa).
+6. **Ustawienie 4-1-4-1.** 9 meczów, 7 pkt (0,78 na mecz), bilans xG −0,78 na mecz (xG 1,24, xGA 2,03). W pozostałych ustawieniach: 7 meczów, 10 pkt (1,43 na mecz), bilans xG +0,52 na mecz (xG 1,79, xGA 1,28). Kontekst: 5 meczów u siebie i 4 na wyjeździe wobec 4 i 3; rywal grał trójką obrońców w 3 z 9 meczów wobec 3 z 7. Test Manna-Whitneya dla bilansu xG: p = 0,02. Brak tabeli ligowej (data_clean/ekstraklasa_tabela.csv): kontrola siły rywala niedostępna, porównanie uwzględnia wyłącznie dom/wyjazd i formację rywala.
+7. **Posiadanie piłki.** Przy posiadaniu co najmniej 50%: 10 meczów, bilans W–R–P 1–6–3 (bezbramkowe remisy: 2). Poniżej 50%: 6 meczów, bilans 2–2–2. Korelacja posiadania z xG: r = 0,12 (p = 0,66), ρ = 0,17 (p = 0,53); z xGA: r = 0,33 (p = 0,21), ρ = 0,45 (p = 0,08); z bilansem xG: r = −0,13 (p = 0,63). Mała próba (n=16): p-value orientacyjne, istotne efekty wymagałyby większej liczby meczów.
+8. **Zawodnicy na 90 minut** (próg 270 minut, 18 zawodników z pola). Średnia zespołu: 1,49 strzału i 0,41 strzału celnego na 90 minut, celność 27,43%, konwersja 9,29%. Najwięcej strzałów na 90 minut: Sebastian Bergier (3,01 przy 688 minutach). Najwięcej goli: Karol Świderski (5, czyli 24% z 21 goli zawodników z pola). Największa liczba strzałów bez gola: Emil Kornvig (20 strzałów, 3 celnych) oraz Stipe Biuk (14 strzałów, 0 celnych).
+9. **Gole samobójcze.** Widzew: 3 (Motor Lublin 2:2, 1. kolejka; Śląsk Wrocław 3:3, 5. kolejka; Piast Gliwice 1:2, 10. kolejka). Rywale: 2 (Legia Warsaw 1:1, 8. kolejka; Wieczysta 2:2, 9. kolejka). Po odjęciu goli samobójczych z wyników zespół miałby 20 pkt.
+10. **Dyscyplina.** Żółte kartki: 40 (rywale 28), czerwone: 2 (rywale 0). Strzały: 233 wobec 260, konwersja 9,01% wobec 7,31%.
 
-Bramkarz i wynik obrony są lepsze niż jakość oddawanych szans (Save% 70,7% vs 64,1% u rywali, 6 czystych kont wobec 3 u rywali). Widzew oddaje mniej strzałów niż rywale (233 vs 260) i skuteczniej (9,0% vs 7,3% goli ze strzału).
-
-## Perspektywa xG
-![Bramki a xG](wykresy/07_bramki_a_xg.png)
+![Punkty po kolejkach](wykresy/01_punkty_po_kolejkach.png)
 
 ![Bilans xG](wykresy/08_bilans_xg.png)
 
-1. **Bilans xG jest ujemny.** xG 23,8 (1,48 na mecz), xGA 27,2 (1,70 na mecz), różnica -3,4. Wynik meczu po meczu: 9 meczów z dodatnim bilansem, 7 z ujemnym, ale ujemne są znacznie większe (Raków -3,0, Wisła Kraków -2,1, Katowice -0,9 przy 2:3).
-2. **Oczekiwane punkty z xG: ok. 21 wobec 17 zdobytych.** Obliczone mecz po meczu modelem Poissona. Tabela jest więc poniżej poziomu wynikającego z szans, ale ten poziom (ok. 21) jest wyraźnie niższy niż ten z samego bilansu bramek (ok. 23).
-3. **Skuteczność ataku jest zbliżona do jakości szans.** 23 gole przy 23,8 xG, ale 2 z tych goli to samobójcze rywali, więc gole zawodników to 21 (ok. 2,8 poniżej xG). Radomiak (1,64 xG) i Wisła Płock (1,59 xG) to remisy 0:0, a Korona (2,21 xG) i Piast (2,09 xG) to porażki 1:2.
-4. **Obrona ma wynik lepszy niż szanse.** Stracone 22 gole przy xGA 27,2, czyli o 5,2 mniej. Wisła Kraków skończyła się 0:0 przy 0,48 xG i 2,55 xGA, Górnik 1:1 przy 0,68 xG i 1,88 xGA. Taka różnica zwykle nie utrzymuje się długo, więc to ryzyko dla kolejnych kolejek.
-5. **Bilans xG według wyniku.** Wygrane: +0,57 (średnio 2,33 gola przy 1,82 xG), remisy: -0,24, porażki: -0,65.
-6. **4-1-4-1 jest słabsze w ataku i obronie.** xG 1,24 i xGA 2,03 na mecz (bilans -0,78) wobec 1,79 i 1,28 przy pozostałych ustawieniach (bilans +0,52). Oczekiwane punkty z xG: 8,9 wobec 7 zdobytych w 4-1-4-1 (9 meczów) oraz 11,9 wobec 10 w pozostałych (7 meczów). Próba jest mała.
-7. **Wyraźne pogorszenie od 11. kolejki.** Do 10. kolejki bilans xG wynosił +2,3, a w sześciu ostatnich meczach -5,7. W pierwszych 8 meczach było 13,4 xG i 11,1 xGA, w ostatnich 8: 10,4 xG i 16,1 xGA (ok. 2,0 xGA na mecz). Ostatnie 5 meczów: 6,7 xG i 10,3 xGA.
-8. **Posiadanie piłki nie poprawia bilansu xG.** Korelacja posiadania z xG wynosi 0,12, z bilansem xG -0,13, a z xGA +0,33. Im więcej posiadania, tym więcej szans rywala (słaby związek przy 16 meczach).
-9. **Dom i wyjazd.** U siebie 13,7 xG i 14,6 xGA, 13 goli i 10 straconych (9 meczów). Na wyjeździe 10,0 xG i 12,6 xGA, 10 goli i 12 straconych (7 meczów).
+![Średnia krocząca xG i xGA](wykresy/09_srednia_kroczaca_xg_xga.png)
 
-## Ostatnie mecze
-Od 14. kolejki: Pogoń 3:0 (W), Raków 1:3 (L), Zagłębie 2:0 (W). Wszystkie trzy wygrane w sezonie (Jagiellonia 2:0, Pogoń 3:0, Zagłębie 2:0) zakończyły się czystym kontem. W meczu z Rakowem było 0,60 xG i 3,61 xGA, czyli najgorszy bilans xG w sezonie (-3,0), i druga czerwona kartka. To pierwsza porażka od meczu z Katowicami.
-
-## Co poprawić
-1. Przetestować 4-3-3 / 4-4-2 zamiast 4-1-4-1, bo to ustawienie ma najgorszy bilans xG i oddaje najwięcej szans.
-2. Ograniczyć jakość szans rywali. Od 11. kolejki xGA wynosi ok. 2,0 na mecz, a wynik obrony jest zawyżony (22 stracone gole wobec 27,2 xGA).
-3. Poprawić jakość szans w ataku, a nie samo posiadanie piłki (xG prawie nie zależy od posiadania).
-4. Ograniczyć gole samobójcze (dośrodkowania, stałe fragmenty).
-5. Rozłożyć ciężar goli: większa rola Álvareza (3 gole, 10 celnych strzałów na 25) i Shehu (2 gole w 12 meczach). Gazibegović ma 3 asysty w 8 meczach.
-6. Ograniczyć kartki.
+## Kluczowe hipotezy do weryfikacji na wideo i danych eventowych
+1. **Ustawienie a siła rywala.** Czy gorszy bilans xG w ustawieniu 4-1-4-1 (−0,78 na mecz wobec +0,52) wynika z samego ustawienia, czy z siły rywali i miejsca meczu? Wymaga to punktów na mecz rywali z tabeli ligowej i porównania spotkań z rywalami o podobnej sile. Na wideo: odległości między liniami, rola defensywnego pomocnika w fazie bez piłki, zabezpieczenie strefy przed obrońcami.
+2. **Przyczyny wzrostu xGA przy dłuższym posiadaniu.** Dlaczego xGA rośnie razem z posiadaniem (r = 0,33, ρ = 0,45, orientacyjnie przy n = 16)? Do sprawdzenia: straty piłki w strefie środkowej, fazy przejściowe po stracie (czas do strzału rywala), stałe fragmenty. Dane eventowe: lokalizacja strat, sekwencje po odbiorze rywala.
+3. **Przełom po 10. kolejce.** Co zmieniło się między pierwszymi 10 meczami a kolejnymi 6 (skład, minuty kluczowych zawodników, ustawienie, kontuzje, kalendarz)? Czy wzrost xGA na mecz (z 1,43 do 2,15) wiąże się ze zmianą wysokości pressingu lub z personalnymi zmianami w obronie?
+4. **Skuteczność wykończenia.** Czy różnica goli zawodników względem xG (−2,76) wynika z jakości wykończenia konkretnych zawodników (m.in. Emil Kornvig, Stipe Biuk), czy z szumu próby? Potrzebne: xG na poziomie pojedynczych strzałów, post-shot xG, rodzaj i strefa strzałów.
+5. **Trwałość wyniku obrony.** Różnica między straconymi bramkami a xGA wynosi −5,18, a skuteczność interwencji bramkarza 70,67%. Czy jest to cecha utrzymywalna (jakość interwencji, jakość strzałów rywali), czy odchylenie, które wróci do średniej? Narzędzie: post-shot xG i analiza trudności obronionych strzałów.
+6. **Profil zawodników po normalizacji na 90 minut.** Jak wyglądają profile skuteczności i aktywności zawodników o największej liczbie strzałów na 90 minut (Sebastian Bergier: 3,01) względem średniej zespołu (1,49)? Czy wyższa liczba strzałów wynika z roli w systemie (strefa, stałe fragmenty), czy z jakości pozycji?
+7. **Gole samobójcze i stałe fragmenty.** Czy gole samobójcze zespołu (liczba: 3) mają wspólny mechanizm (dośrodkowania, stałe fragmenty, zachowanie obrońców), który da się zidentyfikować na wideo?
+8. **Dyscyplina.** Gdzie na boisku i w którym momencie meczu zespół otrzymuje kartki (40 żółtych wobec 28 u rywali)? Dane eventowe: minuta, strefa, kontekst (faul taktyczny po stracie, pojedynek).
 
 ## Ograniczenia
-16 meczów to mała próba. Brak minut goli. xG i xGA pochodzą z jednego zewnętrznego serwisu i są jego własnym modelem, więc wartości mogą się różnić od innych dostawców. Oczekiwane punkty z xG to uproszczenie (rozkład Poissona z xG jako średnimi, niezależnie dla obu drużyn). Wnioski to sygnały, nie dowody.
+Próba obejmuje 16 meczów, więc wszystkie wnioski są sygnałami do weryfikacji, a nie dowodami; p-value mają charakter opisowy. xG i xGA pochodzą z jednego zewnętrznego modelu i mogą różnić się od innych dostawców. Oczekiwane punkty i symulacja Monte Carlo zakładają niezależne rozkłady Poissona z xG i xGA jako średnimi liczby goli. Brakuje minut goli i danych eventowych oraz tabeli ligowej (siła rywala).

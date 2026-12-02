@@ -105,6 +105,8 @@ def symulacja_monte_carlo(mecze, liczba=LICZBA_SYMULACJI, ziarno=ZIARNO):
         "srednia": float(punkty.mean()),
         "odchylenie": float(punkty.std(ddof=1)),
         "mediana": float(np.median(punkty)),
+        "poziom_dolny": 5,
+        "poziom_gorny": 95,
         "percentyl_5": float(np.percentile(punkty, 5)),
         "percentyl_95": float(np.percentile(punkty, 95)),
         "punkty_rzeczywiste": rzeczywiste,
@@ -179,7 +181,7 @@ def rekord_posiadania(m, prog=50):
             "w": int((x["Result"] == "W").sum()), "d": int((x["Result"] == "D").sum()), "l": int((x["Result"] == "L").sum()),
             "remisy_0_0": int(((x["GF"] == 0) & (x["GA"] == 0)).sum()),
         }
-    return {"co_najmniej_50": rekord(m[m["Poss"] >= prog]), "ponizej_50": rekord(m[m["Poss"] < prog])}
+    return {"prog_proc": prog, "co_najmniej_50": rekord(m[m["Poss"] >= prog]), "ponizej_50": rekord(m[m["Poss"] < prog])}
 
 
 def korelacja(x, y):
@@ -310,6 +312,8 @@ def statystyki_zawodnikow(min_minut=MIN_MINUT):
     wszyscy_strzelcy = z[z["Pos"] != "GK"]
     suma_goli = int(wszyscy_strzelcy["gole"].sum())
     najlepszy = wszyscy_strzelcy.sort_values("gole", ascending=False).iloc[0]
+    lider_na_90 = kwalifikowani.sort_values("strzaly_na_90", ascending=False).iloc[0]
+    bez_gola = wszyscy_strzelcy[wszyscy_strzelcy["gole"] == 0].sort_values("strzaly", ascending=False).head(2)
     return {
         "prog_minut": min_minut,
         "liczba_kwalifikowanych": len(kwalifikowani),
@@ -319,6 +323,10 @@ def statystyki_zawodnikow(min_minut=MIN_MINUT):
         "gole_zawodnikow_w_polu": suma_goli,
         "najlepszy_strzelec": {"zawodnik": najlepszy["Player"], "gole": int(najlepszy["gole"]),
                                "udzial_w_golach_zawodnikow": float(najlepszy["gole"] / suma_goli)},
+        "lider_strzaly_na_90": {"zawodnik": lider_na_90["Player"], "strzaly_na_90": float(lider_na_90["strzaly_na_90"]),
+                                "minuty": int(lider_na_90["minuty"])},
+        "najwiecej_strzalow_bez_gola": [
+            {"zawodnik": w.Player, "strzaly": int(w.strzaly), "celne": int(w.celne)} for w in bez_gola.itertuples()],
         "najwiecej_strzalow": [
             {"zawodnik": r.Player, "strzaly": int(r.strzaly), "celne": int(r.celne), "gole": int(r.gole)}
             for r in wszyscy_strzelcy.sort_values("strzaly", ascending=False).head(5).itertuples()],

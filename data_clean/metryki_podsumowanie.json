@@ -60,6 +60,7 @@
     "punkty_bez_samobojow": 20
   },
   "posiadanie": {
+    "prog_proc": 50,
     "co_najmniej_50": {
       "mecze": 10,
       "w": 1,
@@ -260,6 +261,8 @@
     "srednia": 20.6805,
     "odchylenie": 4.766937,
     "mediana": 21.0,
+    "poziom_dolny": 5,
+    "poziom_gorny": 95,
     "percentyl_5": 13.0,
     "percentyl_95": 29.0,
     "punkty_rzeczywiste": 17,
@@ -544,6 +547,23 @@
       "gole": 5,
       "udzial_w_golach_zawodnikow": 0.238095
     },
+    "lider_strzaly_na_90": {
+      "zawodnik": "Sebastian Bergier",
+      "strzaly_na_90": 3.008721,
+      "minuty": 688
+    },
+    "najwiecej_strzalow_bez_gola": [
+      {
+        "zawodnik": "Emil Kornvig",
+        "strzaly": 20,
+        "celne": 3
+      },
+      {
+        "zawodnik": "Stipe Biuk",
+        "strzaly": 14,
+        "celne": 0
+      }
+    ],
     "najwiecej_strzalow": [
       {
         "zawodnik": "Karol Świderski",
