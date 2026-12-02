@@ -17,7 +17,7 @@ import pandas as pd
 from adjustText import adjust_text
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
-from matplotlib.ticker import MaxNLocator
+from matplotlib.ticker import MaxNLocator, ScalarFormatter
 
 ROOT = Path(__file__).resolve().parent.parent
 PLIK_METRYK = ROOT / "data_clean" / "metryki_podsumowanie.json"
@@ -86,21 +86,33 @@ def etykiety_meczow(mecze):
     return [f"{w.kolejka}. {skrot(w.rywal)} ({'D' if w.miejsce == 'Home' else 'W'})" for w in mecze.itertuples()]
 
 
-def nowy_wykres(metryki, tytul, podtytul, szerokosc=10.0, wysokosc=5.6, kolumny=1, dol=0.17, lewy=0.08):
+class PolskiFormatter(ScalarFormatter):
+    """Etykiety osi liczbowych z przecinkiem dziesiętnym."""
+
+    def __call__(self, x, pos=None):
+        return super().__call__(x, pos).replace(".", ",")
+
+
+def nowy_wykres(metryki, tytul, podtytul, szerokosc=10.0, wysokosc=5.6, kolumny=1, dol=0.17, lewy=0.08, stopka=None):
     fig, osie = plt.subplots(1, kolumny, figsize=(szerokosc, wysokosc))
     fig.subplots_adjust(top=0.78, bottom=dol, left=lewy, right=0.93, wspace=0.28)
     fig.text(0.04, 0.955, textwrap.fill(tytul, 78), fontsize=15, fontweight="bold", color=GRAFIT, va="top")
     fig.text(0.04, 0.865, textwrap.fill(podtytul, 120), fontsize=9, color=TEKST_DRUGI, va="top")
     m = metryki["meta"]
     fig.text(0.04, 0.018,
-             f"Źródło: {m['zrodla']['statystyki_meczowe']} (statystyki meczowe); xG i xGA: dane wprowadzone ręcznie "
-             f"z zewnętrznego modelu statystycznego.\nUżytek niekomercyjny, edukacyjny. "
-             f"Stan: {m['stan_na_kolejke']}. kolejka ({m['data_ostatniego_meczu']}).",
+             stopka or (f"Źródło: {m['zrodla']['statystyki_meczowe']} (statystyki meczowe); xG i xGA: dane wprowadzone "
+                        f"ręcznie z zewnętrznego modelu statystycznego.\nUżytek niekomercyjny, edukacyjny. "
+                        f"Stan: {m['stan_na_kolejke']}. kolejka ({m['data_ostatniego_meczu']})."),
              fontsize=7, color=SZARY, va="bottom")
     return fig, osie
 
 
 def zapisz(fig, nazwa):
+    # Przecinek dziesiętny na osiach liczbowych (osie z własnymi etykietami zostają bez zmian)
+    for ax in fig.axes:
+        for os_ in (ax.xaxis, ax.yaxis):
+            if type(os_.get_major_formatter()) is ScalarFormatter:
+                os_.set_major_formatter(PolskiFormatter())
     fig.savefig(WYKRESY / nazwa, dpi=DPI)
     plt.close(fig)
     print("Zapisano:", WYKRESY / nazwa)
@@ -227,6 +239,15 @@ def wykres_posiadanie(metryki, mecze):
     zapisz(fig, "03_posiadanie_a_wynik.png")
 
 
+def opis_kontroli_sily(sila):
+    """Zdanie o kontroli siły rywala zależne od dostępności tabeli ligowej."""
+    if not sila["dostepna"]:
+        return "Brak tabeli ligowej: siła rywala nie jest kontrolowana."
+    pelne = sila["regresja"]["pelne"]["formacja"]
+    return (f"Po kontroli siły rywala i miejsca meczu (OLS, n = {sila['n_meczow']}): "
+            f"{f2(pelne['b'], True)} xG na mecz, p = {f2(pelne['p'])}.")
+
+
 def wykres_ustawienia(metryki):
     f = metryki["formacje"]
     a, r = f["grupy"][f["analizowana"]], f["grupy"]["pozostale"]
@@ -234,8 +255,8 @@ def wykres_ustawienia(metryki):
         metryki, f"{f['analizowana']}: bilans xG {f2(a['xgd_na_mecz'], True)} na mecz wobec "
                  f"{f2(r['xgd_na_mecz'], True)} w pozostałych ustawieniach",
         f"Porównanie dwóch grup meczów z kontekstem dom/wyjazd. Test Manna-Whitneya dla bilansu xG: "
-        f"p = {f2(f['mann_whitney_xgd_p'])}. Brak tabeli ligowej: siła rywala nie jest kontrolowana. "
-        "Próbka mała.", szerokosc=11, kolumny=2, dol=0.2)
+        f"p = {f2(f['mann_whitney_xgd_p'])}. {opis_kontroli_sily(f['sila_rywala'])} Próbka mała.",
+        szerokosc=11, kolumny=2, dol=0.2)
 
     def podpis(nazwa, g):
         k = g["kontekst"]
@@ -367,7 +388,7 @@ def wykres_srednia_kroczaca(metryki):
                  f"(średnia krocząca)",
         f"Średnia krocząca z {k['okno']} meczów. Maksimum bilansu {f2(k['maksimum_xgd'], True)} w {k['kolejka_maksimum_xgd']}. "
         f"kolejce, minimum {f2(k['minimum_xgd'], True)} w {k['kolejka_minimum_xgd']}. kolejce. "
-        f"Linia przerywana: podział po {przelom}. kolejce (hipoteza).")
+        f"Linia przerywana: podział po {przelom}. kolejce (hipoteza).", dol=0.23)
     ax.plot(kolejki, xg, color=CZERWIEN, marker="o", ms=4, lw=2, label="xG (średnia krocząca)")
     ax.plot(kolejki, xga, color=GRAFIT, marker="o", ms=4, lw=2, label="xGA (średnia krocząca)")
     ax.fill_between(kolejki, xg, xga, where=xg >= xga, color=CZERWIEN, alpha=0.12, interpolate=True)

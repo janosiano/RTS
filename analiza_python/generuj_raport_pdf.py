@@ -26,6 +26,9 @@ from generuj_analize import FORMATY, teksty_pochodne
 ROOT = Path(__file__).resolve().parent.parent
 METRYKI = ROOT / "data_clean" / "metryki_podsumowanie.json"
 ANALIZA = ROOT / "analiza_wynikow.md"
+METRYKI_BENCHMARK = ROOT / "data_clean" / "metryki_benchmark.json"
+LICZBA_STRON = 4
+LICZBA_W_TABELI = 6
 WYKRESY = ROOT / "wykresy"
 RAPORT = ROOT / "raport" / "Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf"
 SEZON = "2026/27"
@@ -59,6 +62,18 @@ figure img { width: 100%; display: block; }
 .stopka { position: absolute; left: 13mm; right: 13mm; bottom: 7mm; font-size: 6.8pt; color: #8E8E93;
           display: flex; justify-content: space-between; gap: 6mm; border-top: .25mm solid #D9D9DC; padding-top: 1.5mm; }
 .stopka span:last-child { white-space: nowrap; }
+.ramka { background: #fff; border-left: 1.2mm solid #C8102E; padding: 2.4mm 3.5mm; font-size: 7.9pt; line-height: 1.34;
+         margin-bottom: 3.5mm; box-shadow: 0 0 0 .2mm #E4E4E7; }
+.ramka p { margin: 0 0 1mm; }
+table.skauting { width: 100%; border-collapse: collapse; font-size: 7.8pt; margin-bottom: 3mm; }
+table.skauting th { text-align: left; font-size: 6.8pt; letter-spacing: .06em; text-transform: uppercase; color: #6B6B70;
+                    border-bottom: .35mm solid #1C1C1E; padding: .7mm 1.5mm; }
+table.skauting td { padding: .6mm 1.5mm; border-bottom: .2mm solid #E4E4E7; }
+table.skauting .liczba { text-align: right; white-space: nowrap; }
+table.skauting tr.widzew td { color: #C8102E; font-weight: 600; border-top: .35mm solid #1C1C1E; }
+.nota-poc { background: #1C1C1E; color: #FAFAFA; border-left: 1.8mm solid #C8102E; padding: 2.4mm 3.5mm; font-size: 7.6pt;
+            line-height: 1.34; }
+.nota-poc strong { color: #FFFFFF; }
 """
 
 
@@ -97,6 +112,16 @@ def opis_sily_rywala(m):
     return "Siła rywala nie jest jeszcze kontrolowana (brak tabeli ligowej)."
 
 
+def h1_krotko(m):
+    """Jedno zdanie o wyniku kontroli siły rywala dla hipotezy o ustawieniu (strona 1)."""
+    sila = m["formacje"]["sila_rywala"]
+    if not sila["dostepna"]:
+        return "Siła rywala nie jest jeszcze kontrolowana (brak tabeli ligowej)."
+    pelne = sila["regresja"]["pelne"]["formacja"]
+    return (f"Po kontroli siły rywala i miejsca meczu współczynnik przy ustawieniu wynosi {FORMATY['f2s'](pelne['b'])} "
+            f"bilansu xG na mecz (p = {FORMATY['f2'](pelne['p'])}, n = {FORMATY['int'](sila['n_meczow'])}).")
+
+
 def hipotezy_html():
     """Hipotezy z wygenerowanej analizy (sekcja do 'Ograniczenia')."""
     linie = ANALIZA.read_text(encoding="utf-8").splitlines()
@@ -112,7 +137,55 @@ def hipotezy_html():
     return "\n".join(akapity)
 
 
-def zbuduj_html(m):
+def komorki_zawodnika(z):
+    f = FORMATY
+    return (f'<td class="liczba">{f["int"](z["wiek"])}</td><td class="liczba">{f["int"](z["minuty"])}</td>'
+            f'<td class="liczba">{f["f2"](z["gole_bez_karnych_na_90"])}</td>'
+            f'<td class="liczba">{f["f2"](z["strzaly_na_90"])}</td>'
+            f'<td class="liczba">{f["f2"](z["asysty_na_90"])}</td>'
+            f'<td class="liczba">{"tak" if z["do_25_lat"] else "–"}</td>')
+
+
+def strona_ligowa(m, bench):
+    """Strona 4: benchmark ligowy, kontrola siły rywala dla H1 i prototyp skautingu."""
+    f = FORMATY
+    t, d, sk = bench["tabela"], bench["druzyna"], bench["skauting"]
+    najwyzszy, najnizszy = bench["najwyzszy_percentyl"], bench["najnizszy_percentyl"]
+    wstep = (
+        f"<p><strong>Pozycja.</strong> {f['int'](t['miejsce'])}. miejsce na {f['int'](t['liczba_klubow'])} klubów, "
+        f"{f['int'](t['punkty'])} pkt w {f['int'](t['mecze'])} meczach ({f['f2'](t['punkty_na_mecz'])} na mecz), "
+        f"przewaga nad strefą spadkową: {f['int'](t['przewaga_nad_strefa_spadkowa'])} pkt. "
+        f"Najwyższy percentyl: {html.escape(najwyzszy['etykieta'])} ({f['int'](najwyzszy['percentyl'])}), "
+        f"najniższy: {html.escape(najnizszy['etykieta'])} ({f['int'](najnizszy['percentyl'])}).</p>")
+    h1 = (f'<div class="ramka"><p><strong>H1: ustawienie {html.escape(m["formacje"]["analizowana"])} a siła rywala.</strong> '
+          f"{html.escape(opis_sily_rywala(m))}</p></div>")
+    wiersze = [
+        f'<tr><td class="liczba">{i}</td><td>{html.escape(z["zawodnik"])}</td><td>{html.escape(z["klub"])}</td>'
+        f'{komorki_zawodnika(z)}<td class="liczba"><strong>{f["int"](z["wynik"])}</strong></td></tr>'
+        for i, z in enumerate(sk["shortlista"][:LICZBA_W_TABELI], 1)
+    ]
+    if sk["widzew"]:
+        z = sk["widzew"][0]
+        wiersze.append(
+            f'<tr class="widzew"><td class="liczba">–</td><td>{html.escape(z["zawodnik"])}</td><td>Widzew (porównanie)</td>'
+            f'{komorki_zawodnika(z)}<td class="liczba">{f["int"](z["wynik"])}</td></tr>')
+    tabela = ('<table class="skauting"><thead><tr><th>#</th><th>Zawodnik</th><th>Klub</th><th class="liczba">Wiek</th>'
+              '<th class="liczba">Min.</th><th class="liczba">Gole bez k./90</th><th class="liczba">Strz./90</th>'
+              '<th class="liczba">Asyst./90</th><th class="liczba">Do 25 l.</th><th class="liczba">Wynik</th></tr></thead>'
+              f"<tbody>{''.join(wiersze)}</tbody></table>")
+    nota = (
+        '<div class="nota-poc"><strong>Proof of Concept na danych publicznych.</strong> Pula: zawodnicy z pozycją '
+        f"{html.escape(sk['pozycja_puli'])} z co najmniej {f['int'](sk['min_minut'])} minutami "
+        f"({f['int'](sk['rozmiar_puli'])} zawodników), kandydaci spoza Widzewa. Wynik to średnia ważona percentyli wskaźników na "
+        "90 minut; nie uwzględnia klasy zespołu, roli taktycznej ani jakości szans i nie zastępuje analizy wideo. "
+        "Metoda jest gotowa do skalowania na dane eventowe (Wyscout, StatsBomb, Opta) i na ligi zagraniczne: zmienia się "
+        "źródło w warstwie ETL, a model scoringowy pozostaje ten sam.</div>")
+    return ("<h2>Widzew na tle Ekstraklasy i prototyp narzędzia skautingowego (PoC)</h2>" + wstep
+            + obraz("11_liga_strzaly.png") + obraz("13_liga_profil_percentylowy.png") + h1
+            + f"<h2>Shortlista skautingowa (TOP {LICZBA_W_TABELI} z {f['int'](len(sk['shortlista']))})</h2>" + tabela + nota)
+
+
+def zbuduj_html(m, bench):
     f = FORMATY
     b, mc, p, x, k = m["bilans"], m["monte_carlo"], m["punkty_oczekiwane"], m["xg"], m["korelacje"]
     a, r = m["formacje"]["grupy"][m["formacje"]["analizowana"]], m["formacje"]["grupy"]["pozostale"]
@@ -125,7 +198,7 @@ def zbuduj_html(m):
 
     def strona(tresc, numer):
         return (f'<section class="strona">{tresc}<div class="stopka"><span>{html.escape(stopka)}</span>'
-                f"<span>Strona {numer} z 3</span></div></section>")
+                f"<span>Strona {numer} z {LICZBA_STRON}</span></div></section>")
 
     kpi = "".join([
         kafel("Punkty", f"{f['int'](b['punkty'])}", f"xPts z xG i xGA: {f['f2'](p['xpts_z_xg'])}"),
@@ -152,7 +225,7 @@ def zbuduj_html(m):
         f"{f['int'](a['kontekst']['mecze_dom'])}/{f['int'](a['kontekst']['mecze_wyjazd'])} wobec "
         f"{f['int'](r['kontekst']['mecze_dom'])}/{f['int'](r['kontekst']['mecze_wyjazd'])}, rywal z trójką obrońców w "
         f"{f['int'](a['kontekst']['rywal_trzech_obroncow'])} z {f['int'](a['mecze'])} meczów wobec "
-        f"{f['int'](r['kontekst']['rywal_trzech_obroncow'])} z {f['int'](r['mecze'])}. {html.escape(opis_sily_rywala(m))}",
+        f"{f['int'](r['kontekst']['rywal_trzech_obroncow'])} z {f['int'](r['mecze'])}. {html.escape(h1_krotko(m))}",
         f"<strong>Posiadanie piłki.</strong> Przy posiadaniu co najmniej {f['int'](m['posiadanie']['prog_proc'])}%: bilans W–R–P "
         f"{f['int'](pos['w'])}–{f['int'](pos['d'])}–{f['int'](pos['l'])}; korelacja posiadania z xGA r = "
         f"{f['f2'](k['posiadanie_xga']['pearson_r'])} (p = {f['f2'](k['posiadanie_xga']['pearson_p'])}, n = {f['int'](k['n'])}).",
@@ -180,7 +253,8 @@ def zbuduj_html(m):
         "xG i xGA pochodzą z jednego zewnętrznego modelu i mogą różnić się od innych dostawców.</p></div>")
     return ('<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Raport analityczny Widzew Łódź</title>'
             f"<style>{CSS}</style></head><body>"
-            + strona(strona1, 1) + strona(strona2, 2) + strona(strona3, 3) + "</body></html>")
+            + strona(strona1, 1) + strona(strona2, 2) + strona(strona3, 3) + strona(strona_ligowa(m, bench), 4)
+            + "</body></html>")
 
 
 def renderuj_pdf(html_tekst, wyjscie):
@@ -198,10 +272,12 @@ def renderuj_pdf(html_tekst, wyjscie):
 
 
 def main():
-    if not METRYKI.exists() or not ANALIZA.exists():
-        raise SystemExit("Błąd: brak metryk lub analizy, najpierw uruchom model_statystyczny.py i generuj_analize.py")
+    if not METRYKI.exists() or not METRYKI_BENCHMARK.exists() or not ANALIZA.exists():
+        raise SystemExit("Błąd: brak metryk lub analizy, najpierw uruchom model_statystyczny.py, "
+                         "benchmark_i_skauting.py i generuj_analize.py")
     metryki = json.loads(METRYKI.read_text(encoding="utf-8"))
-    renderuj_pdf(zbuduj_html(metryki), RAPORT)
+    bench = json.loads(METRYKI_BENCHMARK.read_text(encoding="utf-8"))
+    renderuj_pdf(zbuduj_html(metryki, bench), RAPORT)
     strony = len(re.findall(rb"/Type\s*/Page[^s]", RAPORT.read_bytes()))
     print(f"Zapisano: {RAPORT} ({strony} strony, {RAPORT.stat().st_size / 1024:.0f} kB)")
     return 0

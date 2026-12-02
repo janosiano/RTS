@@ -1,6 +1,6 @@
 # RTS Widzew Łódź: analiza wyników i jakości szans
 
-Niezależny projekt analityczny (portfolio, użytek niekomercyjny i edukacyjny) o formie RTS Widzew Łódź w Ekstraklasie 2026/27. Pełny pipeline w Pythonie: pobranie statystyk meczowych, czyszczenie danych, model oczekiwanych punktów na podstawie xG i xGA, symulacja Monte Carlo, wykresy, analiza tekstowa i 3-stronicowy raport PDF. Projekt nie jest związany z klubem.
+Niezależny projekt analityczny (portfolio, użytek niekomercyjny i edukacyjny) o formie RTS Widzew Łódź w Ekstraklasie 2026/27. Pełny pipeline w Pythonie: pobranie statystyk meczowych, czyszczenie danych, benchmark całej Ekstraklasy, kontrola siły rywala, model oczekiwanych punktów na podstawie xG i xGA, symulacja Monte Carlo, prototyp narzędzia skautingowego, wykresy, analiza tekstowa i 4-stronicowy raport PDF. Projekt nie jest związany z klubem.
 
 **Raport wykonawczy (PDF):** [raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf](raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf)
 **Pełna analiza i hipotezy do weryfikacji:** [analiza_wynikow.md](analiza_wynikow.md)
@@ -16,6 +16,8 @@ Niezależny projekt analityczny (portfolio, użytek niekomercyjny i edukacyjny) 
 | Monte Carlo: P(punkty ≤ rzeczywiste), przedział 5–95% | 25,58%, 13–29 pkt |
 | Bilans xG do 10. kolejki / później | +2,32 / −5,74 |
 | Bilans xG na mecz: 4-1-4-1 / pozostałe ustawienia | −0,78 / +0,52 |
+| Bilans xG na mecz w 4-1-4-1 po kontroli siły rywala i miejsca meczu (OLS, n = 16) | −1,35 (p = 0,02) |
+| Pozycja w Ekstraklasie | 13. miejsce na 18 klubów (17 pkt) |
 | Stan danych | 16. kolejka (2026-11-28) |
 <!-- METRYKI:END -->
 
@@ -27,8 +29,8 @@ Tabela i cała analiza są generowane z jednego pliku metryk (`data_clean/metryk
     <td width="50%"><img src="wykresy/09_srednia_kroczaca_xg_xga.png" alt="Średnia krocząca xG i xGA"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="wykresy/04_ustawienia.png" alt="Porównanie ustawień"></td>
-    <td width="50%"><img src="wykresy/10_zawodnicy_na_90.png" alt="Zawodnicy na 90 minut"></td>
+    <td width="50%"><img src="wykresy/11_liga_strzaly.png" alt="Strzały oddane i dopuszczone w Ekstraklasie"></td>
+    <td width="50%"><img src="wykresy/14_skauting_shortlista.png" alt="Prototyp skautingu: shortlista"></td>
   </tr>
 </table>
 
@@ -38,8 +40,14 @@ Tabela i cała analiza są generowane z jednego pliku metryk (`data_clean/metryk
 flowchart LR
     FB[FBref] -->|scrape_fbref.py| RAW[data_raw]
     RAW -->|clean_data.py| CLEAN[data_clean]
+    FB -->|scraper_ekstraklasa.py| RAW
     MAN[data_manual: xG i xGA] --> MODEL
     CLEAN --> MODEL[model_statystyczny.py]
+    CLEAN --> BENCH[benchmark_i_skauting.py]
+    BENCH --> JSONB[metryki_benchmark.json]
+    BENCH --> SHORT[shortlista skautingowa]
+    JSONB --> ANA
+    JSONB --> PDF
     MODEL --> JSON[metryki_podsumowanie.json]
     JSON --> WYK[wykresy.py]
     JSON --> ANA[generuj_analize.py]
@@ -51,7 +59,7 @@ flowchart LR
     PDF --> RAPORT[raport PDF]
 ```
 
-Warstwy danych są rozdzielone: `data_raw/` zawiera surowe tabele bez zmian, `data_clean/` dane po czyszczeniu, a `data_manual/` dane wprowadzone ręcznie (xG i xGA).
+Warstwy danych są rozdzielone: `data_raw/` zawiera surowe tabele bez zmian (tworzone lokalnie przez scrapery, poza repozytorium), `data_clean/` dane po czyszczeniu, a `data_manual/` dane wprowadzone ręcznie (xG i xGA).
 
 ## Model statystyczny
 
@@ -61,7 +69,9 @@ Wszystkie metryki liczy `analiza_python/model_statystyczny.py` i zapisuje do JSO
 - **Symulacja Monte Carlo.** Losowanie wyniku każdego meczu z tych samych rozkładów (10 000 przebiegów, stałe ziarno, wynik odtwarzalny). Daje rozkład punktów przy danej jakości szans i prawdopodobieństwo wyniku nie wyższego niż rzeczywisty.
 - **Średnia krocząca** (okno 5 meczów) dla xG, xGA i ich bilansu.
 - **Korelacje** posiadania piłki z xG, xGA i bilansem xG (Pearson i Spearman z p-value), z adnotacją o małej próbie.
-- **Analiza ustawień** z kontekstem dom/wyjazd i formacji rywala oraz testem Manna-Whitneya. Punkt zaczepienia na tabelę ligową (siła rywala) jest przygotowany w kodzie.
+- **Analiza ustawień i kontrola siły rywala.** Porównanie bilansu xG w ustawieniu 4-1-4-1 i w pozostałych (dom/wyjazd, formacja rywala, test Manna-Whitneya). Siła rywala to punkty na mecz w lidze bez meczu z Widzewem (z tabeli całej Ekstraklasy). Regresja OLS bilansu xG w meczu od ustawienia, siły rywala i miejsca meczu pokazuje, czy różnica utrzymuje się po uwzględnieniu klasy przeciwnika (z zastrzeżeniem o małej próbie).
+- **Benchmark ligowy** (`benchmark_i_skauting.py`). Wskaźniki na mecz dla 18 klubów, wykresy kwadrantowe (strzały i gole oddane/dopuszczone) oraz profil percentylowy Widzewa (100 = najlepszy w lidze, skala odwrócona dla wskaźników „mniej = lepiej”).
+- **Mini-skauting (Proof of Concept).** Pula: zawodnicy z pozycją FW z co najmniej 450 minutami. Wynik 0-100 to średnia ważona percentyli wskaźników na 90 minut (gole bez karnych, strzały, strzały celne, asysty, celność, konwersja). Kandydaci spoza Widzewa, flaga wieku do 25 lat, shortlista TOP 10 w `data_clean/skauting_shortlista.csv`. To filtr wstępny na danych publicznych, gotowy do skalowania na dane eventowe (Wyscout, StatsBomb, Opta) i inne ligi.
 - **Zawodnicy na 90 minut** (próg minut, bez bramkarzy): strzały, celne strzały, konwersja, faule i kartki.
 
 ## Struktura repozytorium
@@ -71,15 +81,18 @@ RTS/
 ├── scripts_python/            # ETL
 │   ├── config.py              # ścieżki warstw danych i definicje tabel FBref
 │   ├── fbref_client.py        # sesja Chrome z przerwami między żądaniami
-│   ├── scrape_fbref.py        # wszystkie tabele w jednej sesji do data_raw/
+│   ├── scrape_fbref.py        # tabele Widzewa w jednej sesji do data_raw/
+│   ├── scraper_ekstraklasa.py # tabele całej ligi (tabela, drużyny, zawodnicy) do data_raw/
+│   ├── kluby.py               # mapowanie nazw klubów (tabela ligowa a terminarz)
 │   └── clean_data.py          # czyszczenie data_raw/ do data_clean/
 ├── analiza_python/
 │   ├── model_statystyczny.py  # metryki, xPts, Monte Carlo, korelacje
+│   ├── benchmark_i_skauting.py # benchmark ligowy, wykresy 11-14, shortlista skautingowa
 │   ├── wykresy.py             # wykresy 300 DPI w stylu klubowym
 │   ├── szablon_analizy.md     # szablon analizy (liczby jako placeholdery)
 │   ├── generuj_analize.py     # analiza_wynikow.md i tabela w README z metryk
 │   └── generuj_raport_pdf.py  # raport PDF przez headless Chrome
-├── data_raw/                  # surowe tabele
+├── data_raw/                  # surowe tabele (lokalnie, w .gitignore)
 ├── data_clean/                # dane po czyszczeniu i metryki
 ├── data_manual/               # xG i xGA wprowadzone ręcznie
 ├── wykresy/                   # wykresy PNG
@@ -103,6 +116,7 @@ Dane są w repozytorium, więc analizę można odtworzyć bez pobierania:
 
 ```bash
 python analiza_python/model_statystyczny.py   # metryki do data_clean/metryki_podsumowanie.json
+python analiza_python/benchmark_i_skauting.py # benchmark ligowy, shortlista, wykresy 11-14
 python analiza_python/wykresy.py              # wykresy do wykresy/
 python analiza_python/generuj_analize.py      # analiza_wynikow.md i tabela w README
 python analiza_python/generuj_raport_pdf.py   # raport/Widzew_Lodz_Raport_Analityczny_16_Kolejek.pdf
@@ -111,7 +125,8 @@ python analiza_python/generuj_raport_pdf.py   # raport/Widzew_Lodz_Raport_Analit
 Odświeżenie danych:
 
 ```bash
-python scripts_python/scrape_fbref.py   # wszystkie tabele w jednej sesji Chrome do data_raw/
+python scripts_python/scrape_fbref.py   # tabele Widzewa w jednej sesji Chrome do data_raw/
+python scripts_python/scraper_ekstraklasa.py   # tabele całej Ekstraklasy do data_raw/
 python scripts_python/clean_data.py     # czyszczenie data_raw/ do data_clean/
 ```
 
@@ -119,7 +134,7 @@ Scraper otwiera okno Chrome. FBref chroni się Cloudflare, więc zabezpieczenie 
 
 ## Dane, źródła i atrybucja
 
-- Statystyki meczowe: FBref / Sports Reference. Dla Ekstraklasy FBref nie udostępnia xG ani minut goli.
+- Dane publiczne FBref / Sports Reference, użycie wyłącznie niekomercyjne (portfolio). Statystyki meczowe Widzewa oraz tabela, statystyki drużynowe i zawodnicze całej Ekstraklasy: FBref / Sports Reference. Dla Ekstraklasy FBref nie udostępnia xG ani minut goli.
 - xG i xGA: ręcznie wprowadzone dane z zewnętrznego modelu statystycznego. To model jednego dostawcy, więc wartości mogą się różnić od innych źródeł. Scraper nie pobiera xG, bo regulaminy serwisów z xG zabraniają automatycznego pobierania danych.
 - Projekt ma charakter niekomercyjny i edukacyjny.
 - Tabele zawodników zawierają wyłącznie zawodników. Wiersze zbiorcze FBref (`Squad Total`, `Opponent Total`) czyszczenie wydziela do `data_clean/widzew_sumy_druzynowe.csv`.
@@ -128,7 +143,8 @@ Scraper otwiera okno Chrome. FBref chroni się Cloudflare, więc zabezpieczenie 
 ## Ograniczenia i dalszy rozwój
 
 - Próba obejmuje kilkanaście meczów, więc wnioski są sygnałami do weryfikacji, a p-value mają charakter opisowy.
-- Brak tabeli ligowej: siła rywala nie jest jeszcze kontrolowana w porównaniu ustawień. Moduł z danymi całej ligi jest kolejnym krokiem.
+- Siła rywala to punkty na mecz z kilkunastu kolejek, więc jest przybliżeniem klasy przeciwnika, a regresja przy n = 16 ma charakter opisowy.
+- Wynik skautingowy nie uwzględnia klasy zespołu, roli taktycznej ani jakości szans (FBref nie udostępnia xG dla Ekstraklasy); shortlista wskazuje profile do obejrzenia na wideo, a nie rekomendacje transferowe.
 - Brak minut goli i danych eventowych (lokalizacja strat, sekwencje, stałe fragmenty), które pozwoliłyby zweryfikować hipotezy z analizy.
 
 ## Technologie
