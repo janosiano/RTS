@@ -221,3 +221,6 @@ __marimo__/
 
 # PyCharm / JetBrains
 .idea/
+
+# Surowe dane pobrane scraperami (lokalnie; do odtworzenia analizy wystarczy data_clean/)
+data_raw/

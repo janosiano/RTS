@@ -52,12 +52,12 @@ class SesjaFBref:
         if pozostalo > 0:
             time.sleep(pozostalo)
 
-    def otworz_i_potwierdz(self, url):
+    def otworz_i_potwierdz(self, url, komunikat="Naciśnij Enter, gdy widoczne są statystyki drużyny..."):
         """Otwiera pierwszą stronę i czeka na ręczne rozwiązanie zabezpieczenia Cloudflare."""
         self.driver.get(url)
         self._ostatnie_zapytanie = time.monotonic()
         print("Info: w oknie Chrome rozwiąż zabezpieczenie Cloudflare, jeśli się pojawi.")
-        input("Naciśnij Enter, gdy widoczne są statystyki drużyny...")
+        input(komunikat)
 
     def pobierz_html(self, url, frazy):
         """Zwraca kod strony po pojawieniu się wszystkich fraz; zgłasza TimeoutException po przekroczeniu limitu."""

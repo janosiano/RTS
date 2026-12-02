@@ -60,3 +60,55 @@ for _nazwa, _strona in LOGI_MECZOWE.items():
     # Pierwsza tabela na stronie logów dotyczy Widzewa, druga rywali
     TABELE.append(Tabela(f"widzew_log_{_nazwa}_dla", _strona, "Opponent", "log", indeks=0))
     TABELE.append(Tabela(f"widzew_log_{_nazwa}_przeciw", _strona, "Opponent", "log", indeks=1))
+
+
+# --- Cała Ekstraklasa (benchmark ligowy i mini-skauting) ---
+SEZON_LIGI = "2026-2027"
+BAZA_LIGI = f"https://fbref.com/en/comps/36/{SEZON_LIGI}/"
+PLIK_TERMINARZA = DATA_CLEAN / "widzew_terminarz_czysty.csv"
+NAZWA_WIDZEWA = "Widzew Łódź"
+
+
+def _strona_ligi(podstrona=""):
+    return f"{BAZA_LIGI}{podstrona}{SEZON_LIGI}-Ekstraklasa-Stats"
+
+
+@dataclass(frozen=True)
+class TabelaLigi:
+    nazwa: str  # nazwa pliku w data_clean (bez rozszerzenia)
+    strona: str  # adres strony FBref z tabelą
+    wzorzec_id: str  # wyrażenie regularne dla atrybutu id tabeli w HTML
+    fraza: str  # dosłowny fragment HTML, na którego pojawienie się czeka scraper
+    rodzaj: str  # "tabela" | "druzyny" | "zawodnicy"
+    plik_surowy: str | None = None
+    wiele_poziomow: bool = True  # nagłówek dwupoziomowy w pliku surowym
+
+    @property
+    def sciezka_surowa(self):
+        return DATA_RAW / (self.plik_surowy or f"{self.nazwa}.csv")
+
+    @property
+    def sciezka_czysta(self):
+        return DATA_CLEAN / f"{self.nazwa}.csv"
+
+
+def _druzyny(nazwa, podstrona, id_tabeli):
+    """Tabele drużynowe 'dla' i 'przeciw' z jednej strony ligi."""
+    return [
+        TabelaLigi(f"ekstraklasa_druzyny_{nazwa}_{sufiks}", _strona_ligi(podstrona),
+                   f"^stats_squads_{id_tabeli}_{kierunek}$", f'id="stats_squads_{id_tabeli}_{kierunek}"', "druzyny")
+        for sufiks, kierunek in (("dla", "for"), ("przeciw", "against"))
+    ]
+
+
+TABELE_LIGI = [
+    TabelaLigi("ekstraklasa_tabela", _strona_ligi(), r"^results.*_overall$", '_overall"', "tabela",
+               plik_surowy="ekstraklasa_tabela_raw.csv", wiele_poziomow=False),
+    *_druzyny("standard", "stats/", "standard"),
+    *_druzyny("strzaly", "shooting/", "shooting"),
+    *_druzyny("bramkarze", "keepers/", "keeper"),
+    *_druzyny("misc", "misc/", "misc"),
+    TabelaLigi("ekstraklasa_zawodnicy_standard", _strona_ligi("stats/"), "^stats_standard$", 'id="stats_standard"', "zawodnicy"),
+    TabelaLigi("ekstraklasa_zawodnicy_strzaly", _strona_ligi("shooting/"), "^stats_shooting$", 'id="stats_shooting"', "zawodnicy"),
+    TabelaLigi("ekstraklasa_zawodnicy_czas_gry", _strona_ligi("playingtime/"), "^stats_playing_time$", 'id="stats_playing_time"', "zawodnicy"),
+]

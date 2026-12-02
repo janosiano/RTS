@@ -1,0 +1,19 @@
+Squad,Klub,# Pl,Playing_Time_MP,Playing_Time_Starts,Playing_Time_Min,Playing_Time_90s,Performance_GA,Performance_GA90,Performance_SoTA,Performance_Saves,Performance_Save%,Performance_W,Performance_D,Performance_L,Performance_CS,Performance_CS%,Penalty_Kicks_PKatt,Penalty_Kicks_PKA,Penalty_Kicks_PKsv,Penalty_Kicks_PKm,Penalty_Kicks_Save%
+vs Cracovia,Cracovia,1,16,16,1440,16,20,1.25,74,53,73.0,8,3,5,4,25.0,4,2,2,0,50.0
+vs Górnik Zabrze,Górnik Zabrze,1,16,16,1440,16,26,1.62,79,53,67.1,2,4,10,3,18.8,5,4,1,0,20.0
+vs Jagiellonia,Jagiellonia,2,15,15,1350,15,21,1.4,66,45,68.2,7,0,8,3,20.0,5,5,0,0,0.0
+vs Katowice,Katowice,1,16,16,1440,16,28,1.75,76,48,63.2,8,0,8,6,37.5,5,4,1,0,20.0
+vs Korona Kielce,Korona Kielce,1,16,16,1440,16,14,0.87,79,64,82.3,8,3,5,7,43.8,3,2,0,1,0.0
+vs Lech Poznań,Lech Poznań,1,15,15,1350,15,34,2.27,93,59,63.4,2,2,11,2,13.3,1,1,0,0,0.0
+vs Legia Warsaw,Legia Warsaw,1,16,16,1440,16,28,1.75,79,51,64.6,2,6,8,1,6.3,2,2,0,0,0.0
+vs Motor Lublin,Motor Lublin,2,16,16,1440,16,24,1.5,88,64,72.7,6,5,5,2,12.5,3,2,1,0,33.3
+vs Piast Gliwice,Piast Gliwice,1,16,16,1440,16,28,1.75,78,50,64.1,4,4,8,3,18.8,3,3,0,0,0.0
+vs Pogoń Szczecin,Pogoń Szczecin,2,15,15,1350,15,24,1.6,65,41,63.1,4,3,8,3,20.0,0,0,0,0,
+vs Radomiak,Radomiak,2,16,16,1440,16,18,1.13,64,45,71.9,9,3,4,6,37.5,3,3,0,0,0.0
+vs Raków,Raków,3,16,16,1439,16,26,1.63,79,53,67.1,11,0,5,1,6.3,6,5,0,1,0.0
+vs Śląsk Wrocław,Śląsk Wrocław,2,16,16,1440,16,19,1.19,60,41,68.3,9,4,3,3,18.8,3,2,1,0,33.3
+vs Widzew Łódź,Widzew Łódź,1,16,16,1440,16,23,1.44,64,40,64.1,5,8,3,3,18.8,1,1,0,0,0.0
+vs Wieczysta,Wieczysta,3,16,16,1440,16,20,1.25,68,48,70.6,11,2,3,4,25.0,1,1,0,0,0.0
+vs Wisła Kraków,Wisła Kraków,1,16,16,1440,16,23,1.44,92,69,75.0,4,5,7,3,18.8,4,1,1,2,50.0
+vs Wisła Płock,Wisła Płock,1,15,15,1350,15,16,1.07,57,41,71.9,8,3,4,6,40.0,0,0,0,0,
+vs Zagłębie Lubin,Zagłębie Lubin,2,16,16,1440,16,20,1.25,63,43,68.3,4,5,7,4,25.0,1,1,0,0,0.0
