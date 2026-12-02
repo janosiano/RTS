@@ -36,7 +36,7 @@ def zapisz(nazwa):
 
 # 1. Wyniki po kolejkach i punkty narastająco
 fig, ax = plt.subplots(figsize=(9, 4.5))
-# porażki mają 0 pkt, więc rysujemy je jako niski słupek, żeby były widoczne
+# Porażki (0 pkt) jako niski słupek, aby były widoczne na wykresie
 ax.bar(mecze["Kolejka"], mecze["Punkty"].clip(lower=0.15), color=mecze["Result"].map(KOLOR))
 ax.set_ylabel("Punkty w meczu")
 ax.set_xlabel("Kolejka")

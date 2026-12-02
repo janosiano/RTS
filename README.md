@@ -66,15 +66,12 @@ Skrypty używają ścieżek względnych, więc uruchamiaj je z folderu `scripts_
 cd scripts_python
 python scraper_mecze.py        # surowe dane do data_raw/
 python cleaner_mecze.py        # czyszczenie do data_clean/
-python scraper_terminarz.py
-python scraper_dodatkowe.py
+python scraper_terminarz.py    # terminarz do data_clean/
+python scraper_dodatkowe.py    # pozostałe tabele do data_clean/
 ```
 
-`scraper_terminarz.py` zapisuje `widzew_terminarz_czysty.csv` w `data_raw/`. Plik trzeba ręcznie
-przenieść do `data_clean/`, bo stamtąd korzysta z niego `wykresy.py`.
-
 Scrapery otwierają okno Chrome. FBref chroni się Cloudflare, więc trzeba rozwiązać
-zabezpieczenie w przeglądarce, poczekać na załadowanie strony i wcisnąć ENTER w konsoli.
+zabezpieczenie w przeglądarce, poczekać na załadowanie strony i nacisnąć Enter w konsoli.
 
 ## Dane i ograniczenia
 

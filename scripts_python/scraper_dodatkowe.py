@@ -36,12 +36,13 @@ def splaszcz(df):
 
 def zapisz(df, nazwa):
     df = splaszcz(df)
-    df = df[df.iloc[:, 0].astype(str) != df.columns[0]]  # usuń powtórzone nagłówki
+    df = df[df.iloc[:, 0].astype(str) != df.columns[0]]  # powtórzone wiersze nagłówkowe FBref
     sciezka = f"../data_clean/{nazwa}.csv"
     df.to_csv(sciezka, index=False, encoding="utf-8")
-    print(f"  zapisano {sciezka} ({len(df)} wierszy)")
+    print(f"  Zapisano: {sciezka} ({len(df)} wierszy)")
 
 
+# Ograniczenie wykrywania automatyzacji przez przeglądarkę
 chrome_options = Options()
 chrome_options.add_argument("--disable-blink-features=AutomationControlled")
 chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
@@ -52,14 +53,15 @@ try:
 
     service = Service(ChromeDriverManager().install())
 except Exception:
-    service = Service()  # Selenium Manager (np. gdy webdriver_manager nie ma sieci/certyfikatu)
+    service = Service()  # rezerwowo Selenium Manager, gdy webdriver_manager nie pobierze sterownika
 
 driver = webdriver.Chrome(service=service, options=chrome_options)
 
 try:
     driver.get(STRONA_DRUZYNY)
-    print("Rozwiąż Cloudflare w oknie Chrome, jeśli się pojawi.")
-    input(">>> Wciśnij ENTER, gdy widzisz statystyki Widzewa... <<<")
+    # Pauza na ręczne rozwiązanie zabezpieczenia Cloudflare
+    print("Info: w oknie Chrome rozwiąż zabezpieczenie Cloudflare, jeśli się pojawi.")
+    input("Naciśnij Enter, gdy widoczne są statystyki Widzewa...")
 
     print("Strona drużyny:")
     html = driver.page_source
@@ -67,7 +69,7 @@ try:
         try:
             zapisz(pd.read_html(io.StringIO(html), match=fraza)[0], nazwa)
         except ValueError:
-            print(f"  BRAK tabeli z frazą '{fraza}'")
+            print(f"  Błąd: brak tabeli z frazą '{fraza}'")
 
     for nazwa, url in LOGI_MECZOWE.items():
         print(f"Logi meczowe: {nazwa}")
@@ -77,9 +79,9 @@ try:
         try:
             tabele = pd.read_html(io.StringIO(html), match="Opponent")
         except ValueError:
-            print("  BRAK tabel (możliwe Cloudflare)")
+            print("  Błąd: brak tabel (możliwe zabezpieczenie Cloudflare)")
             continue
-        for i, t in enumerate(tabele[:2]):  # 0 = nasze statystyki, 1 = rywale
+        for i, t in enumerate(tabele[:2]):  # pierwsza tabela: Widzew, druga: rywale
             zapisz(t, f"widzew_log_{nazwa}_{'dla' if i == 0 else 'przeciw'}")
 finally:
     driver.quit()
