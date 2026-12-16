@@ -144,8 +144,8 @@ def polacz_transfery(z):
     """
     liczniki = ["Playing_Time_Min", "Performance_G-PK", "Performance_Ast", "Standard_Sh", "Standard_SoT"]
     ostatni = z.drop_duplicates(["Player", "Born"], keep="last").set_index(["Player", "Born"])
-    sumy = z.groupby(["Player", "Born"])[liczniki].sum()
-    kluby = z.groupby(["Player", "Born"])["Klub"].agg(" / ".join)
+    sumy = z.groupby(["Player", "Born"], dropna=False)[liczniki].sum()
+    kluby = z.groupby(["Player", "Born"], dropna=False)["Klub"].agg(" / ".join)
     polaczone = ostatni.drop(columns=liczniki + ["Klub"]).join(sumy).join(kluby).reset_index()
     return polaczone
 
@@ -157,7 +157,8 @@ def zawodnicy_ofensywni():
     z = s.merge(sh, on=["Player", "Klub"], validate="one_to_one")
     z = polacz_transfery(z)
     z["minuty"] = z["Playing_Time_Min"]
-    z["wiek"] = z["Age"].astype(str).str.split("-").str[0].astype(int)
+    # FBref czasem nie podaje wieku (debiutanci), wtedy zostaje brak wartości
+    z["wiek"] = pd.to_numeric(z["Age"].astype(str).str.split("-").str[0], errors="coerce")
     dziewiecdziesiatki = z["minuty"] / 90
     z["gole_bez_karnych"] = z["Performance_G-PK"]
     z["asysty"] = z["Performance_Ast"]
@@ -186,11 +187,11 @@ def dodaj_wynik(gracze, pula):
 
 
 def skauting(z):
-    ofensywni = z[z["Pos"].str.contains(POZYCJA_PULI) & (z["minuty"] >= MIN_MINUT_SKAUTING)]
+    ofensywni = z[z["Pos"].str.contains(POZYCJA_PULI) & (z["minuty"] >= MIN_MINUT_SKAUTING) & z["wiek"].notna()]
     pula = ofensywni.copy()
     kandydaci = dodaj_wynik(pula[~pula["Klub"].str.contains(KLUB_WIDZEW)], pula)
     kandydaci = kandydaci.sort_values(["wynik", "minuty"], ascending=False).reset_index(drop=True)
-    widzew = z[(z["Klub"].str.contains(KLUB_WIDZEW)) & z["Pos"].str.contains(POZYCJA_PULI) & (z["minuty"] >= MIN_MINUT_WIDZEW)]
+    widzew = z[(z["Klub"].str.contains(KLUB_WIDZEW)) & z["Pos"].str.contains(POZYCJA_PULI) & (z["minuty"] >= MIN_MINUT_WIDZEW) & z["wiek"].notna()]
     widzew = dodaj_wynik(widzew, pula).sort_values("wynik", ascending=False).reset_index(drop=True)
     return pula, kandydaci, widzew
 

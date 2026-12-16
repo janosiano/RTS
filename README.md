@@ -10,15 +10,15 @@ Niezależny projekt analityczny (portfolio, użytek niekomercyjny i edukacyjny) 
 <!-- METRYKI:START -->
 | Wskaźnik | Wartość |
 |---|---|
-| Punkty (rzeczywiste / oczekiwane z xG i xGA) | 17 / 20,70 |
-| Bilans bramek | 23:22 (W–R–P 3–8–5) |
-| xG / xGA / bilans xG | 23,76 / 27,18 / −3,42 |
-| Monte Carlo: P(punkty ≤ rzeczywiste), przedział 5–95% | 25,58%, 13–29 pkt |
-| Bilans xG do 10. kolejki / później | +2,32 / −5,74 |
-| Bilans xG na mecz: 4-1-4-1 / pozostałe ustawienia | −0,78 / +0,52 |
-| Bilans xG na mecz w 4-1-4-1 po kontroli siły rywala i miejsca meczu (OLS, n = 16) | −1,35 (p = 0,02) |
-| Pozycja w Ekstraklasie | 13. miejsce na 18 klubów (17 pkt) |
-| Stan danych | 16. kolejka (2026-11-28) |
+| Punkty (rzeczywiste / oczekiwane z xG i xGA) | 20 / 22,25 |
+| Bilans bramek | 27:26 (W–R–P 4–8–6) |
+| xG / xGA / bilans xG | 26,04 / 31,76 / −5,72 |
+| Monte Carlo: P(punkty ≤ rzeczywiste), przedział 5–95% | 37,37%, 14–31 pkt |
+| Bilans xG do 10. kolejki / później | +2,32 / −8,04 |
+| Bilans xG na mecz: 4-1-4-1 / pozostałe ustawienia | −0,85 / +0,52 |
+| Bilans xG na mecz w 4-1-4-1 po kontroli siły rywala i miejsca meczu (OLS, n = 18) | −1,35 (p = 0,01) |
+| Pozycja w Ekstraklasie | 14. miejsce na 18 klubów (20 pkt) |
+| Stan danych | 18. kolejka (2026-12-12) |
 <!-- METRYKI:END -->
 
 Tabela i cała analiza są generowane z jednego pliku metryk (`data_clean/metryki_podsumowanie.json`), więc liczby w README, wykresach, analizie i raporcie PDF są zawsze spójne.
@@ -143,7 +143,7 @@ Scraper otwiera okno Chrome. FBref chroni się Cloudflare, więc zabezpieczenie 
 ## Ograniczenia i dalszy rozwój
 
 - Próba obejmuje kilkanaście meczów, więc wnioski są sygnałami do weryfikacji, a p-value mają charakter opisowy.
-- Siła rywala to punkty na mecz z kilkunastu kolejek, więc jest przybliżeniem klasy przeciwnika, a regresja przy n = 16 ma charakter opisowy.
+- Siła rywala to punkty na mecz z kilkunastu kolejek, więc jest przybliżeniem klasy przeciwnika, a regresja przy tak małej próbie ma charakter opisowy.
 - Wynik skautingowy nie uwzględnia klasy zespołu, roli taktycznej ani jakości szans (FBref nie udostępnia xG dla Ekstraklasy); shortlista wskazuje profile do obejrzenia na wideo, a nie rekomendacje transferowe.
 - Brak minut goli i danych eventowych (lokalizacja strat, sekwencje, stałe fragmenty), które pozwoliłyby zweryfikować hipotezy z analizy.
 

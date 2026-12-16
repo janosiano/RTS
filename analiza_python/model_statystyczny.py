@@ -205,7 +205,7 @@ def korelacje_posiadania(m):
         "posiadanie_xg": korelacja(m["Poss"], m["xG"]),
         "posiadanie_xga": korelacja(m["Poss"], m["xGA"]),
         "posiadanie_xgd": korelacja(m["Poss"], m["xGD"]),
-        "uwaga": "Mała próba (n=16): p-value orientacyjne, istotne efekty wymagałyby większej liczby meczów.",
+        "uwaga": f"Mała próba (n={len(m)}): p-value orientacyjne, istotne efekty wymagałyby większej liczby meczów.",
     }
 
 
