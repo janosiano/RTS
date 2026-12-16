@@ -150,3 +150,7 @@ Scraper otwiera okno Chrome. FBref chroni się Cloudflare, więc zabezpieczenie 
 ## Technologie
 
 Python, pandas, NumPy, SciPy, matplotlib, adjustText, Pillow, Selenium, headless Chrome.
+
+## Licencja
+
+© 2026 janosiano. Wszelkie prawa zastrzeżone. Projekt udostępniony wyłącznie do wglądu; kopiowanie i wykorzystanie bez zgody autora jest zabronione. Szczegóły w pliku [LICENSE](LICENSE).
